@@ -6,6 +6,7 @@
 #import "faculties.typ": faculties
 #import "theme.typ": clearly-hm-theme
 #import "slides.typ": (
-  focus-slide, new-section-slide, outline-slide, slide, title-slide,
+  ending-slide, focus-slide, new-section-slide, outline-slide, slide,
+  title-slide,
 )
 #import "components.typ": bmftr-note

@@ -157,6 +157,37 @@
   ..args.pos(),
 )
 
+/// Closing slide in the layout of the title slide: a thank-you line, then the
+/// author, institution and contact from `config-info`. It does not count as a
+/// slide.
+///
+/// ```typst
+/// #ending-slide(contact: "name@hm.edu")
+/// ```
+///
+/// - config (dictionary): Per-slide configuration.
+/// - title (auto, content): The first line; `auto` is "Vielen Dank" in German
+///   documents and "Thank you" otherwise.
+/// - args (arguments): Named values override `config-info` for this slide;
+///   positional content is added on top.
+#let ending-slide(config: (:), title: auto, ..args) = _cover-slide(
+  config: config,
+  info: args.named(),
+  self => {
+    let info = self.info
+    _line(size: 22pt, weight: "bold", if title == auto {
+      context if text.lang == "de" [Vielen Dank] else [Thank you]
+    } else {
+      title
+    })
+    v(1em)
+    _line(info.author)
+    _line(info.institution)
+    _line(size: 14pt, info.contact)
+  },
+  ..args.pos(),
+)
+
 /// Section slide, shown for each first-level heading. Its look follows the
 /// `section-style` store value: `"progress"` shows the section name above a
 /// progress line, `"outline"` lists all sections with the current one in bold.

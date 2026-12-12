@@ -122,3 +122,5 @@
 )[
   #bmftr-note()
 ]
+
+#ending-slide(contact: "vorname.nachname@hm.edu")
