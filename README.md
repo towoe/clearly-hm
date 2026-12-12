@@ -123,9 +123,10 @@ The HM logo takes the primary color on white pages, and black or white on gray,
 colored and dark ones.
 
 `faculty: "FK07"` uses the color of a faculty instead, as on its website, and
-its name as `institution` unless `config-info` sets one. The codes are `FK01` to
-`FK14`, `MUC.DAI` and `MUC.HEALTH`; `faculties` maps them to their `color` and
-`name`. `dark: true` sets light gray text on a near-black background, as
+its name as `institution` unless `config-info` sets one: German with
+`#set text(lang: "de")`, English otherwise. The codes are `FK01` to `FK14`,
+`MUC.DAI` and `MUC.HEALTH`; `faculties` maps them to their `color` and their
+`name` by language, `de` and `en`. `dark: true` sets light gray text on a near-black background, as
 HM's website does for dark sections.
 
 ```typst
