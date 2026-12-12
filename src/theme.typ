@@ -1,7 +1,7 @@
 // The theme function: page, text and color defaults, wired into touying.
 
 #import "@preview/touying:0.8.1": *
-#import "colors.typ": colors
+#import "colors.typ": colors, neutrals
 #import "faculties.typ": faculty-color
 #import "components.typ" as hm
 #import "slides.typ": new-section-slide, notes, slide
@@ -18,6 +18,7 @@
 /// - size (length): Base text size.
 /// - faculty (none, str): Faculty code such as `"FK07"` or `"MUC.DAI"`, whose
 ///   color replaces the HM red as primary color.
+/// - dark (bool): Whether to use white text on a black background.
 /// - align (alignment): Where content sits on a slide, e.g. `horizon` to
 ///   center it vertically. A single slide can set its own `align`.
 /// - footer (bool): Whether content slides show the footer. A single slide can
@@ -32,6 +33,7 @@
   font: ("Helvetica Neue", "Nimbus Sans"),
   size: 16pt,
   faculty: none,
+  dark: false,
   align: top,
   footer: true,
   footer-total: true,
@@ -87,10 +89,7 @@
       } else {
         faculty-color(faculty)
       },
-      neutral-lightest: white,
-      neutral-light: colors.light-gray,
-      neutral-dark: colors.dark-gray,
-      neutral-darkest: black,
+      ..neutrals(dark: dark),
     ),
     config-store(
       align: align,

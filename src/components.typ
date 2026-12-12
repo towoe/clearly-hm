@@ -2,7 +2,7 @@
 // configuration, so it follows `config-info`, `config-colors` and `config-store`.
 
 #import "@preview/touying:0.8.1": *
-#import "colors.typ": readable
+#import "colors.typ": luminance, readable
 
 /// The primary color, adjusted to stand out on the background with at least
 /// `ratio` contrast: 3 for graphics, 4.5 for text.
@@ -82,6 +82,7 @@
 }
 
 /// Funding note with the BMFTR logo, placed at the bottom right of the slide.
+/// On a dark page it sits on a white card.
 ///
 /// - lang (auto, str): `"de"` or `"en"`; `auto` follows the document language.
 /// - dx (length): Horizontal offset from the bottom right corner.
@@ -93,8 +94,11 @@
   } else {
     ([Funded by], "/img/BMFTR_Logo_EN.svg")
   }
-  place(bottom + right, dx: dx, dy: dy, stack(
-    align(left, text(size: 8pt, note)),
+  // The logo is black, so a dark page gets a white card behind it.
+  let dark = type(page.fill) == color and luminance(page.fill) < .5
+  let card = if dark { block.with(fill: white, inset: .5em) } else { it => it }
+  place(bottom + right, dx: dx, dy: dy, card(stack(
+    align(left, text(size: 8pt, fill: black, note)),
     image(logo, width: 6cm),
-  ))
+  )))
 }
