@@ -21,11 +21,14 @@
 /// - panel (none, color, content): A panel in the first column, reaching to the
 ///   left edge of the page. A color, e.g. `colors.light-gray`, fills it behind the
 ///   first body; content such as `image("lab.jpg")` covers it, before the bodies.
+/// - panel-text (auto, color): Text color on a color panel; `auto` is black or
+///   white, whichever reads better.
 /// - bodies (content): The slide content. Several bodies are set side by side.
 #let slide(
   title: auto,
   align: auto,
   panel: none,
+  panel-text: auto,
   config: (:),
   repeat: auto,
   setting: body => body,
@@ -83,7 +86,7 @@
   } else {
     // The other columns get the panel's inset, so their content lines up.
     (first, ..rest) => composer(
-      hm.panel(self, panel, first),
+      hm.panel(self, panel, text-fill: panel-text, first),
       ..rest.pos().map(pad.with(y: 1em)),
     )
   }
@@ -267,11 +270,14 @@
 /// - config (dictionary): Per-slide configuration.
 /// - align (alignment): Where the statement sits on the page.
 /// - fill (auto, color): The page color; `auto` is the primary color.
+/// - text (auto, color): The text color; `auto` is black or white, whichever
+///   reads better on `fill`.
 /// - body (content): The statement.
 #let focus-slide(
   config: (:),
   align: center + horizon,
   fill: auto,
+  text: auto,
   body,
 ) = touying-slide-wrapper(self => {
   self = utils.merge-dicts(self, config)
@@ -284,8 +290,8 @@
   )
   let setting(body) = {
     show: std.align.with(align)
-    set text(size: 32pt, weight: "bold")
-    hm.on-fill(self, fill, body)
+    set std.text(size: 32pt, weight: "bold")
+    hm.on-fill(self, fill, text-fill: text, body)
   }
   touying-slide(self: self, setting: setting, body)
 })
