@@ -97,9 +97,11 @@
   },
 ))
 
-// Joins two pieces of information with a dash, skipping the second if missing.
+// Joins two pieces of information with a dash, skipping either if missing.
 #let _join(first, second) = if second in (none, []) {
   first
+} else if first in (none, []) {
+  second
 } else {
   first + [ -- ] + second
 }
