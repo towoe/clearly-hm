@@ -87,14 +87,21 @@
   },
 )
 
-/// Section slide, shown for each first-level heading: the section name above a
-/// progress line.
+/// Section slide, shown for each first-level heading. Its look follows the
+/// `section-style` store value: `"progress"` shows the section name above a
+/// progress line, `"outline"` lists all sections with the current one in bold.
 ///
 /// - config (dictionary): Per-slide configuration.
 /// - body (none, content): Passed by touying.
 #let new-section-slide(config: (:), body) = touying-slide-wrapper(self => {
-  self = utils.merge-dicts(self, config-page(margin: (top: 3em)))
-  let setting(body) = {
+  self = utils.merge-dicts(self, config-page(margin: (top: 3em)), config)
+  let style = self.store.section-style
+  assert(
+    style in ("progress", "outline"),
+    message: "section-style must be \"progress\" or \"outline\", not "
+      + repr(style),
+  )
+  let setting(body) = if style == "progress" {
     show: block.with(height: 100%, inset: (x: 10%, y: 25%))
     block(
       below: 1em,
@@ -102,8 +109,15 @@
     )
     hm.progress-line(self)
     body
+  } else {
+    show: block.with(height: 100%, inset: (x: 10%, y: 5%))
+    set text(size: 22pt)
+    context hm.section-overview(self)
+    body
+    v(1fr)
+    hm.progress-line(self)
   }
-  touying-slide(self: self, config: config, setting: setting, body)
+  touying-slide(self: self, setting: setting, body)
 })
 
 /// Slide listing the sections of the presentation, without a footer.

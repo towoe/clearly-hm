@@ -17,6 +17,8 @@
 /// - footer (bool): Whether content slides show the footer. A single slide can
 ///   change it with `config: config-store(footer: false)`.
 /// - footer-total (bool): Whether the footer shows the number of slides.
+/// - section-style (str): Look of the section slides: `"progress"` for the
+///   section name above a progress line, `"outline"` for a list of all sections.
 /// - args (arguments): Further touying configuration, e.g. `config-info(..)`,
 ///   `config-colors(primary: colors.blue)` or `config-common(..)`.
 #let clearly-hm-theme(
@@ -25,6 +27,7 @@
   size: 16pt,
   footer: true,
   footer-total: true,
+  section-style: "progress",
   ..args,
   body,
 ) = {
@@ -76,6 +79,7 @@
     config-store(
       footer: footer,
       footer-total: footer-total,
+      section-style: section-style,
     ),
     ..args,
   )

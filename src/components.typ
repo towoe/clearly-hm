@@ -49,4 +49,25 @@
 
 /// The sections of the presentation: its first-level headings that appear in
 /// the outline. Needs `context`.
-#let sections() = query(heading.where(level: 1)).filter(it => it.outlined)
+#let sections() = query(touying-select-real(heading.where(level: 1))).filter(
+  it => it.outlined,
+)
+
+/// The sections of the presentation, one per line: the current one in bold, the
+/// others faded. Needs `context`.
+#let section-overview(self) = {
+  // Touying's lookup, as the section heading follows the slide's start.
+  let current = utils.current-heading(level: 1)
+  // Fixed edges, as the bold face has other metrics and would shift its line.
+  set text(top-edge: .8em, bottom-edge: -.25em)
+  for section in sections() {
+    let is-current = (
+      current != none and section.location() == current.location()
+    )
+    block(spacing: .5em, if is-current {
+      text(weight: "bold", section.body)
+    } else {
+      text(fill: self.colors.neutral-dark, section.body)
+    })
+  }
+}
