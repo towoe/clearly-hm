@@ -2,7 +2,7 @@
 // configuration, so it follows `config-info`, `config-colors` and `config-store`.
 
 #import "@preview/touying:0.8.1": *
-#import "colors.typ": luminance, readable
+#import "colors.typ": luminance, readable, text-on
 
 /// The primary color, adjusted to stand out on the background with at least
 /// `ratio` contrast: 3 for graphics, 4.5 for text.
@@ -35,6 +35,30 @@
   )
   set enum(indent: 1em)
   body
+}
+
+/// `body` on a panel of `fill` that reaches to the left edge of the page. Text,
+/// headings and markers switch to colors that read well on it.
+#let panel(self, fill, body) = {
+  let on-panel = self
+  on-panel.colors.neutral-lightest = fill
+  on-panel.colors.neutral-darkest = text-on(fill)
+  on-panel.colors.neutral-dark = readable(self.colors.neutral-dark, fill)
+  context block(
+    fill: fill,
+    width: 100%,
+    height: 100%,
+    outset: (left: page.margin.left),
+    inset: (right: 1em, y: 1em),
+    {
+      // `alert` colors its text for the page, so it is recolored for the panel.
+      show text.where(fill: accent(self, ratio: 4.5)): set text(
+        fill: accent(on-panel, ratio: 4.5),
+      )
+      show: content-style.with(on-panel)
+      body
+    },
+  )
 }
 
 // Joins two pieces of information with a dash, skipping the second if missing.
