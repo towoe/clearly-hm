@@ -16,7 +16,7 @@
 ///   takes the theme's `align`.
 /// - config (dictionary): Per-slide configuration, e.g. `config-page(fill: gray)`.
 /// - composer (auto, array, function): How several bodies are laid out; column
-///   widths such as `(1fr, 2fr)` set them side by side.
+///   widths such as `(1fr, 2fr)` set them side by side, each as tall as the slide.
 /// - bodies (content): The slide content. Several bodies are set side by side.
 #let slide(
   title: auto,
@@ -52,6 +52,22 @@
     show: std.align.with(self.store.align)
     show: setting
     body
+  }
+  // Columns fill the slide height and align on their own, so `horizon` centers
+  // each one. A function composer is used as given.
+  let composer = if composer == auto {
+    self.at("default-composer", default: auto)
+  } else {
+    composer
+  }
+  let composer = if type(composer) == function {
+    composer
+  } else {
+    components.cols.with(
+      columns: composer,
+      rows: 1fr,
+      align: self.store.align,
+    )
   }
   touying-slide(
     self: self,

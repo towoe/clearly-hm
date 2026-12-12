@@ -76,6 +76,7 @@ Layouts are options of `slide`:
 #slide(align: horizon)[Vertically centered]
 #slide(align: center + horizon)[Centered]
 #slide(composer: (1fr, 2fr))[Narrow column][Wide column]
+#slide(composer: (1fr, 2fr), align: horizon)[Each column][centered on its own]
 #slide(config: config-store(footer: false))[No footer]
 ```
 

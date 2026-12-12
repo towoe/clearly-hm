@@ -73,7 +73,7 @@
 
 == Uneven columns
 
-#slide(composer: (1fr, 2fr))[
+#slide(composer: (1fr, 2fr), align: horizon)[
   - Short statements
   - Typst is powerful
 ][
