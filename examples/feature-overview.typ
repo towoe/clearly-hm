@@ -82,6 +82,16 @@
     compared to LaTeX.
 ]
 
+== Side panel
+
+#slide(composer: (1fr, 2fr), align: horizon, panel: colors.light-gray)[
+  - A panel sets the first column apart
+  - Text and markers adapt to its color
+][
+  - The panel reaches to the left edge of the page
+  - Any color works, e.g. `panel: colors.red`
+]
+
 = Features
 
 #title-slide(

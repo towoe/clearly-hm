@@ -17,10 +17,13 @@
 /// - config (dictionary): Per-slide configuration, e.g. `config-page(fill: gray)`.
 /// - composer (auto, array, function): How several bodies are laid out; column
 ///   widths such as `(1fr, 2fr)` set them side by side, each as tall as the slide.
+/// - panel (none, color): Fill of a panel behind the first body, reaching to the
+///   left edge of the page, e.g. `colors.light-gray` with `composer: (1fr, 2fr)`.
 /// - bodies (content): The slide content. Several bodies are set side by side.
 #let slide(
   title: auto,
   align: auto,
+  panel: none,
   config: (:),
   repeat: auto,
   setting: body => body,
@@ -67,6 +70,15 @@
       columns: composer,
       rows: 1fr,
       align: self.store.align,
+    )
+  }
+  let composer = if panel == none {
+    composer
+  } else {
+    // The other columns get the panel's inset, so their content lines up.
+    (first, ..rest) => composer(
+      hm.panel(self, panel, first),
+      ..rest.pos().map(pad.with(y: 1em)),
     )
   }
   touying-slide(
