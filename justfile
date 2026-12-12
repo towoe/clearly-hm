@@ -6,7 +6,7 @@ set positional-arguments
 version := `sed -n 's/^version = "\(.*\)"/\1/p' typst.toml`
 
 # Typst files that use the package.
-documents := "template/slides.typ examples/feature-overview.typ"
+documents := "template/slides.typ examples/feature-overview.typ examples/variants.typ"
 
 # Preview images for the README.
 mod examples

@@ -97,8 +97,16 @@ with `config-colors(primary: colors.blue)`.
 
 `faculty: "FK07"` uses the color of a faculty instead, as on its website.
 The codes are `FK01` to `FK14`, `MUC.DAI` and `MUC.HEALTH`; `faculties` maps
-them to their colors. Where a color is too light to read on the slide, markers,
-lines and `#alert` use a darker shade of it, following WCAG contrast.
+them to their colors. `dark: true` sets white text on black.
+
+```typst
+#show: clearly-hm-theme.with(faculty: "FK07", dark: true)
+```
+
+![HM red, FK07, and FK07 dark](examples/variants.png)
+
+Where a color is hard to read on the background, markers, lines and `#alert`
+use a darker or, on dark slides, lighter shade of it, following WCAG contrast.
 
 ## Migrating from 0.1
 

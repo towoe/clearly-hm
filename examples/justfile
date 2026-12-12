@@ -16,3 +16,25 @@ preview:
     magick montage "$tmp"/features_*.png -tile 3x2 -geometry +3+3 -background black "$tmp/tmp.png"
     magick "$tmp/tmp.png" -resize 1080x "{{ source_directory() }}/features.png"
     oxipng -o 4 --strip safe --alpha "{{ source_directory() }}/features.png"
+
+# Render the light, faculty and dark variants into `variants.png`.
+[group("docs")]
+variants:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+    # Renders the variant `name`, set by the remaining arguments.
+    render() {
+      local name=$1
+      shift
+      {{ just_executable() }} --justfile {{ justfile() }} typst compile \
+        --format png --pages 1,2 --ppi 250 "$@" \
+        "{{ source_directory() }}/variants.typ" "$tmp/${name}_{p}.png"
+    }
+    render a-red
+    render b-faculty --input faculty=FK07
+    render c-dark --input faculty=FK07 --input dark=true
+    magick montage "$tmp"/*_1.png "$tmp"/*_2.png -tile 3x2 -geometry +3+3 -background black "$tmp/tmp.png"
+    magick "$tmp/tmp.png" -resize 1080x "{{ source_directory() }}/variants.png"
+    oxipng -o 4 --strip safe --alpha "{{ source_directory() }}/variants.png"
