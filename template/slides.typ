@@ -1,12 +1,16 @@
-#import "@preview/polylux:0.4.0": *
-#import "@preview/clearly-hm:0.1.1" as hm: *
+#import "@preview/clearly-hm:0.1.1": *
 
-#show: hm.setup.with(
-  title: "The Title",
-  author: "From You",
+#show: clearly-hm-theme.with(
+  config-info(
+    title: [The Title],
+    author: [From You],
+  ),
 )
 
 #title-slide()
 
-#slide-vertical("First Page Title")[
-]
+= First Section
+
+== First Slide Title
+
+- Content

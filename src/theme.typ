@@ -1,0 +1,60 @@
+// The theme function: page, text and color defaults, wired into touying.
+
+#import "@preview/touying:0.8.1": *
+#import "colors.typ": colors
+#import "slides.typ": new-section-slide, slide
+
+/// HM presentation theme.
+///
+/// ```typst
+/// #show: clearly-hm-theme.with(config-info(title: [Title], author: [Name]))
+/// ```
+///
+/// - aspect-ratio (string): Slide format, `"16-9"` or `"4-3"`.
+/// - font (str, array): Font family; the first one installed is used.
+///   Typst warns about each one that is missing.
+/// - size (length): Base text size.
+/// - args (arguments): Further touying configuration, e.g. `config-info(..)`,
+///   `config-colors(primary: colors.blue)` or `config-common(..)`.
+#let clearly-hm-theme(
+  aspect-ratio: "16-9",
+  font: ("Helvetica Neue", "Nimbus Sans"),
+  size: 16pt,
+  ..args,
+  body,
+) = {
+  set text(font: font, weight: "light", size: size)
+
+  show: touying-slides.with(
+    config-page(
+      ..utils.page-args-from-aspect-ratio(aspect-ratio),
+      // Top margin holds the slide title, set in the header.
+      margin: (x: 3em, top: 5.5em, bottom: 4em),
+      header-ascent: 0em,
+    ),
+    config-common(
+      slide-fn: slide,
+      new-section-slide-fn: new-section-slide,
+      // Header and footer keep to the page margins, aligned with the content.
+      zero-margin-header: false,
+      zero-margin-footer: false,
+    ),
+    config-methods(
+      init: (self: none, body) => {
+        set text(fill: self.colors.neutral-darkest)
+        body
+      },
+      alert: utils.alert-with-primary-color,
+    ),
+    config-colors(
+      primary: colors.red,
+      neutral-lightest: white,
+      neutral-light: colors.light-gray,
+      neutral-dark: colors.dark-gray,
+      neutral-darkest: black,
+    ),
+    ..args,
+  )
+
+  body
+}
