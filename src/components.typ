@@ -17,7 +17,7 @@
 /// `self.colors.neutral-lightest`.
 #let content-style(self, body) = {
   set text(fill: self.colors.neutral-darkest)
-  // Headings within a slide; slide titles are set in the header.
+  // Headings within a slide, below its title.
   show heading: set text(
     size: 22pt,
     weight: "bold",

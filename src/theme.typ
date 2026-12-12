@@ -48,16 +48,13 @@
   show: touying-slides.with(
     config-page(
       ..utils.page-args-from-aspect-ratio(aspect-ratio),
-      // Top margin holds the slide title, set in the header.
-      margin: (x: 3em, top: 5.5em, bottom: 4em),
-      header-ascent: 0em,
+      margin: (x: 3em, top: 3em, bottom: 4em),
     ),
     config-common(
       slide-fn: slide,
       new-section-slide-fn: new-section-slide,
       notes-fn: notes,
-      // Header and footer keep to the page margins, aligned with the content.
-      zero-margin-header: false,
+      // The footer keeps to the page margins, aligned with the content.
       zero-margin-footer: false,
     ),
     config-methods(
