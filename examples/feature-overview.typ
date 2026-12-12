@@ -1,4 +1,4 @@
-#import "@preview/clearly-hm:0.1.1": *
+#import "@preview/clearly-hm:0.2.0": *
 
 #show: clearly-hm-theme.with(
   config-info(
