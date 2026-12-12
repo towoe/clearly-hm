@@ -2,7 +2,7 @@
 
 #import "@preview/touying:0.8.1": *
 #import "colors.typ": colors
-#import "slides.typ": new-section-slide, slide
+#import "slides.typ": new-section-slide, notes, slide
 
 /// HM presentation theme.
 ///
@@ -46,6 +46,7 @@
     config-common(
       slide-fn: slide,
       new-section-slide-fn: new-section-slide,
+      notes-fn: notes,
       // Header and footer keep to the page margins, aligned with the content.
       zero-margin-header: false,
       zero-margin-footer: false,
