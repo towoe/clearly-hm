@@ -2,7 +2,7 @@
 
 #import "@preview/touying:0.8.1": *
 #import "colors.typ": colors, neutrals
-#import "faculties.typ": faculty-info
+#import "faculties.typ": faculty-info, faculty-name
 #import "components.typ" as hm
 #import "slides.typ": new-section-slide, notes, slide
 
@@ -17,8 +17,9 @@
 ///   Typst warns about each one that is missing.
 /// - size (length): Base text size.
 /// - faculty (none, str): Faculty code such as `"FK07"` or `"MUC.DAI"`. Its
-///   color replaces the HM red as primary color, and its name is the
-///   `institution` unless `config-info` sets one.
+///   color replaces the HM red as primary color, and its name, in German or
+///   English after `text.lang`, is the `institution` unless `config-info` sets
+///   one.
 /// - dark (bool): Whether to use light text on a dark background.
 /// - align (alignment): Where content sits on a slide, e.g. `horizon` to
 ///   center it vertically. A single slide can set its own `align`.
@@ -85,7 +86,7 @@
     if faculty == none {
       (:)
     } else {
-      config-info(institution: faculty-info(faculty).name)
+      config-info(institution: faculty-name(faculty))
     },
     ..args,
   )
