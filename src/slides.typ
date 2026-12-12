@@ -4,6 +4,7 @@
 
 #import "@preview/touying:0.8.1": *
 #import "colors.typ": text-on
+#import "logo.typ": hm-logo, logo-fill
 #import "components.typ" as hm
 
 /// Content slide with the slide title at the top.
@@ -125,7 +126,11 @@
     )
     self.info += info
     let body = {
-      place(top + right, image("/img/HM_Logo_Text_red.pdf", height: 2.5cm))
+      place(top + right, hm-logo(
+        fill: logo-fill(self.colors.primary, self.colors.neutral-lightest),
+        wordmark: true,
+        height: 1.67cm,
+      ))
       place(left + horizon, dx: 25%, dy: 10%, block(width: 75%, lines(self)))
       extra.pos().join()
     }

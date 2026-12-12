@@ -10,3 +10,4 @@
   title-slide,
 )
 #import "components.typ": bmftr-note
+#import "logo.typ": hm-logo
