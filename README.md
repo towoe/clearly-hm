@@ -96,7 +96,8 @@ with `config-colors(primary: colors.blue)`.
 
 `faculty: "FK07"` uses the color of a faculty instead, as on its website.
 The codes are `FK01` to `FK14`, `MUC.DAI` and `MUC.HEALTH`; `faculties` maps
-them to their colors.
+them to their colors. Where a color is too light to read on the slide, markers,
+lines and `#alert` use a darker shade of it, following WCAG contrast.
 
 ## Migrating from 0.1
 
