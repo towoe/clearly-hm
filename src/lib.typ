@@ -4,4 +4,4 @@
 #import "@preview/touying:0.8.1": *
 #import "colors.typ": colors
 #import "theme.typ": clearly-hm-theme
-#import "slides.typ": new-section-slide, slide, title-slide
+#import "slides.typ": new-section-slide, outline-slide, slide, title-slide

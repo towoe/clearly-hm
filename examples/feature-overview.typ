@@ -12,6 +12,8 @@
 
 #title-slide()
 
+#outline-slide()
+
 = Motivation
 
 == Why
@@ -19,6 +21,8 @@
 - Typst is great
 - Touying for creating presentations
 - HM theme, because logos and colors are nice
+
+= Project Status <touying:skip>
 
 == Status
 

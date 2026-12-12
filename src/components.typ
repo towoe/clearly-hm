@@ -46,3 +46,7 @@
   self.colors.primary,
   self.colors.neutral-light,
 )
+
+/// The sections of the presentation: its first-level headings that appear in
+/// the outline. Needs `context`.
+#let sections() = query(heading.where(level: 1)).filter(it => it.outlined)
