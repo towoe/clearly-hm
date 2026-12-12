@@ -91,7 +91,7 @@
 /// nothing when `self.store.footer` is `false`.
 #let footer(self) = {
   if not self.store.footer { return }
-  set text(size: 10pt)
+  set text(size: 10pt, fill: self.colors.neutral-darkest)
   let info = self.info
   grid(
     columns: (1fr, 6fr, 1fr),
