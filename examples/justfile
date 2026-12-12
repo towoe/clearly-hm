@@ -1,7 +1,7 @@
 # Render the preview images of the README and the package thumbnail.
 
 # Pages of `feature-overview.typ` shown in `features.png`.
-pages := "1,2,3,4,7,11"
+pages := "1,4,11,12,13,14"
 
 # Render the feature overview into `features.png`.
 [group("docs")]
@@ -17,7 +17,8 @@ preview:
     magick "$tmp/tmp.png" -resize 1080x "{{ source_directory() }}/features.png"
     oxipng -o 4 --strip safe --alpha "{{ source_directory() }}/features.png"
 
-# Render the light, faculty and dark variants into `variants.png`.
+# Render the title and a content slide of the light, faculty and dark variants
+# into `variants.png`.
 [group("docs")]
 variants:
     #!/usr/bin/env bash
@@ -29,13 +30,13 @@ variants:
       local name=$1
       shift
       {{ just_executable() }} --justfile {{ justfile() }} typst compile \
-        --format png --pages 1,2 --ppi 250 "$@" \
+        --format png --pages 1,3 --ppi 250 "$@" \
         "{{ source_directory() }}/variants.typ" "$tmp/${name}_{p}.png"
     }
     render a-red
     render b-faculty --input faculty=FK07
     render c-dark --input faculty=FK07 --input dark=true
-    magick montage "$tmp"/*_1.png "$tmp"/*_2.png -tile 3x2 -geometry +3+3 -background black "$tmp/tmp.png"
+    magick montage "$tmp"/*_1.png "$tmp"/*_3.png -tile 3x2 -geometry +3+3 -background black "$tmp/tmp.png"
     magick "$tmp/tmp.png" -resize 1080x "{{ source_directory() }}/variants.png"
     oxipng -o 4 --strip safe --alpha "{{ source_directory() }}/variants.png"
 
