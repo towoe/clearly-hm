@@ -19,7 +19,7 @@
 /// - faculty (none, str): Faculty code such as `"FK07"` or `"MUC.DAI"`. Its
 ///   color replaces the HM red as primary color, and its name is the
 ///   `institution` unless `config-info` sets one.
-/// - dark (bool): Whether to use white text on a black background.
+/// - dark (bool): Whether to use light text on a dark background.
 /// - align (alignment): Where content sits on a slide, e.g. `horizon` to
 ///   center it vertically. A single slide can set its own `align`.
 /// - footer (bool): Whether content slides show the footer. A single slide can

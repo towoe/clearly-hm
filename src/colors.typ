@@ -17,16 +17,17 @@
   violet: rgb("#9170FF"),
 )
 
-/// Neutral colors for touying's `config-colors`, on a white or a black
+/// Neutral colors for touying's `config-colors`, on a white or a dark
 /// background. They are roles rather than shades: `neutral-lightest` is the
 /// background, `neutral-darkest` the text, `neutral-dark` muted text and
-/// `neutral-light` lines.
+/// `neutral-light` lines. The dark ones are HM's web colors for dark sections,
+/// softer than black and white.
 #let neutrals(dark: false) = if dark {
   (
-    neutral-lightest: black,
+    neutral-lightest: rgb("#161616"),
     neutral-light: colors.dark-gray,
     neutral-dark: colors.mid-gray,
-    neutral-darkest: white,
+    neutral-darkest: rgb("#F4F4F4"),
   )
 } else {
   (
