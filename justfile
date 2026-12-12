@@ -27,8 +27,7 @@ build:
       {{ just_executable() }} --justfile {{ justfile() }} typst compile "$doc"
     done
 
-# Check formatting, and compile everything with warnings as errors, except
-# for missing fonts.
+# Check formatting and compile everything, failing on warnings but missing fonts.
 check:
     #!/usr/bin/env bash
     set -euo pipefail
