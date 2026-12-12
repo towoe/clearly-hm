@@ -22,11 +22,15 @@ Or add the theme to a document:
 #show: clearly-hm-theme.with(
   config-info(
     title: [Project Title],
+    subtitle: [Subtitle],
     author: [Your Name],
+    institution: [Hochschule München],
+    date: datetime.today(),
   ),
 )
 
 #title-slide()
+#outline-slide()
 
 = Section
 
@@ -35,7 +39,73 @@ Or add the theme to a document:
 - Content
 ```
 
-The package re-exports Touying, so `#pause`, `config-colors` and the rest are
-available without a second import.
+A first-level heading starts a section, a second-level heading a slide. The
+package re-exports Touying, so `#pause`, `config-colors` and the rest of
+[its features](https://touying-typ.github.io) work without a second import.
 
 The main font is _Helvetica Neue_, with _Nimbus Sans_ as fallback.
+
+![Feature overview](examples/features.png)
+
+More in the [feature overview](examples/feature-overview.typ)
+([PDF](examples/feature-overview.pdf)).
+
+## Slides
+
+| Function            | Slide                                                       |
+| ------------------- | ----------------------------------------------------------- |
+| `title-slide`       | HM logo and `config-info`; named arguments override it      |
+| `outline-slide`     | List of the sections                                        |
+| `slide`             | Content slide, for slides without a heading or with options |
+| `new-section-slide` | Shown for each `=` heading; `<touying:skip>` leaves it out  |
+| `bmftr-note`        | BMFTR funding note, e.g. `#title-slide[#bmftr-note()]`      |
+
+Layouts are options of `slide`:
+
+```typst
+#slide(align: horizon)[Vertically centered]
+#slide(align: center + horizon)[Centered]
+#slide(composer: (1fr, 2fr))[Narrow column][Wide column]
+#slide(config: config-store(footer: false))[No footer]
+```
+
+## Options
+
+| Option          | Default      | Description                                       |
+| --------------- | ------------ | ------------------------------------------------- |
+| `aspect-ratio`  | `"16-9"`     | `"16-9"` or `"4-3"`                               |
+| `font`          | Helvetica    | Font family, the first one installed is used      |
+| `size`          | `16pt`       | Base text size                                    |
+| `align`         | `top`        | Where content sits on a slide                     |
+| `footer`        | `true`       | Footer on content slides                          |
+| `footer-total`  | `true`       | Number of slides in the footer                    |
+| `section-style` | `"progress"` | `"outline"` lists all sections on section slides |
+
+Store options can change for the rest of the presentation:
+
+```typst
+#show: touying-set-config.with(config-store(section-style: "outline"))
+```
+
+## Colors
+
+`colors` holds the HM palette: `red`, `blue`, `green`, `yellow`, `dark-gray`,
+`light-gray` and `accent1` to `accent4`. Red is the primary color; pick another
+with `config-colors(primary: colors.blue)`.
+
+## Migrating from 0.1
+
+| 0.1                                         | 0.2                                         |
+| ------------------------------------------- | ------------------------------------------- |
+| `setup.with(title: ..)`                     | `clearly-hm-theme.with(config-info(..))`    |
+| `institute`                                 | `institution`                               |
+| `new-section("Name")`                       | `= Name`                                    |
+| `new-section("Name", show-slide: false)`    | `= Name <touying:skip>`                     |
+| `new-section-orientation("Name")`           | `section-style: "outline"`                  |
+| `slide-toc()`                               | `outline-slide()`                           |
+| `slide-vertical("Title")[..]`               | `== Title` + `#slide(align: horizon)[..]`   |
+| `slide-centered("Title")[..]`               | `#slide(align: center + horizon)[..]`       |
+| `slide-split-2(..)`, `slide-split-1-2(..)`  | `#slide(composer: (1fr, 2fr))[..][..]`      |
+| `show-footer`, `show-footer-num-pages`      | `footer`, `footer-total`                    |
+| `title-slide(uppercase-title: false)`       | `title-slide(uppercase: false)`             |
+| `content-overlay: bmftr-note(language: ..)` | `title-slide[#bmftr-note(lang: ..)]`        |

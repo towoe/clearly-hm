@@ -1,7 +1,7 @@
 # Render the preview images of the README from the examples.
 
 # Pages of `feature-overview.typ` shown in `features.png`.
-pages := "1-4"
+pages := "1,2,3,4,7,11"
 
 # Render the feature overview into `features.png`.
 [group("docs")]
@@ -10,9 +10,9 @@ preview:
     set -euo pipefail
     tmp=$(mktemp -d)
     trap 'rm -rf "$tmp"' EXIT
-    {{ just_executable() }} --justfile ../justfile typst compile \
+    {{ just_executable() }} --justfile {{ justfile() }} typst compile \
       --format png --pages '{{ pages }}' --ppi 250 \
-      feature-overview.typ "$tmp/features_{p}.png"
-    magick montage "$tmp"/features_*.png -tile 2x2 -geometry +3+3 -background black "$tmp/tmp.png"
-    magick "$tmp/tmp.png" -resize 1080x features.png
-    oxipng -o 4 --strip safe --alpha features.png
+      "{{ source_directory() }}/feature-overview.typ" "$tmp/features_{0p}.png"
+    magick montage "$tmp"/features_*.png -tile 3x2 -geometry +3+3 -background black "$tmp/tmp.png"
+    magick "$tmp/tmp.png" -resize 1080x "{{ source_directory() }}/features.png"
+    oxipng -o 4 --strip safe --alpha "{{ source_directory() }}/features.png"
