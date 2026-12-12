@@ -60,25 +60,7 @@
     ),
     config-methods(
       init: (self: none, body) => {
-        set text(fill: self.colors.neutral-darkest)
-        // Headings within a slide; slide titles are set in the header.
-        show heading: set text(
-          size: 22pt,
-          weight: "bold",
-          fill: self.colors.neutral-dark,
-        )
-        // Each nesting level moves the marker closer to the text color.
-        set list(
-          marker: (0%, 20%, 40%, 50%, 60%).map(amount => text(
-            fill: color.mix(
-              (hm.accent(self), 100% - amount),
-              (self.colors.neutral-darkest, amount),
-            ),
-            sym.triangle.filled.r,
-          )),
-          indent: .25em,
-        )
-        set enum(indent: 1em)
+        show: hm.content-style.with(self)
         body
       },
       alert: (self: none, it) => text(fill: hm.accent(self, ratio: 4.5), it),

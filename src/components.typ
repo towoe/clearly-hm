@@ -12,6 +12,31 @@
   ratio: ratio,
 )
 
+/// Text, headings and lists in the theme's colors, for content on
+/// `self.colors.neutral-lightest`.
+#let content-style(self, body) = {
+  set text(fill: self.colors.neutral-darkest)
+  // Headings within a slide; slide titles are set in the header.
+  show heading: set text(
+    size: 22pt,
+    weight: "bold",
+    fill: self.colors.neutral-dark,
+  )
+  // Each nesting level moves the marker closer to the text color.
+  set list(
+    marker: (0%, 20%, 40%, 50%, 60%).map(amount => text(
+      fill: color.mix(
+        (accent(self), 100% - amount),
+        (self.colors.neutral-darkest, amount),
+      ),
+      sym.triangle.filled.r,
+    )),
+    indent: .25em,
+  )
+  set enum(indent: 1em)
+  body
+}
+
 // Joins two pieces of information with a dash, skipping the second if missing.
 #let _join(first, second) = if second in (none, []) {
   first
