@@ -41,25 +41,51 @@
   )
 })
 
-/// Title slide, filled from `config-info`.
+/// Title slide with the HM logo, filled from `config-info`. It does not count as
+/// a slide.
+///
+/// ```typst
+/// #title-slide(subtitle: [Overridden], date: none)[#bmftr-note()]
+/// ```
 ///
 /// - config (dictionary): Per-slide configuration.
-/// - args (arguments): Named values that override `config-info` for this slide.
-#let title-slide(config: (:), ..args) = touying-slide-wrapper(self => {
-  self = utils.merge-dicts(
-    self,
-    config-common(freeze-slide-counter: true),
-    config,
-  )
-  let info = self.info + args.named()
-  touying-slide(self: self, setting: align.with(center + horizon), {
-    text(size: 22pt, weight: "bold", info.title)
-    if info.subtitle != none {
-      parbreak()
-      info.subtitle
+/// - uppercase (bool): Whether to set the title in capitals.
+/// - args (arguments): Named values override `config-info` for this slide;
+///   positional content is added on top, e.g. a placed logo.
+#let title-slide(config: (:), uppercase: true, ..args) = touying-slide-wrapper(
+  self => {
+    self = utils.merge-dicts(
+      self,
+      config-common(freeze-slide-counter: true),
+      // No slide title, so the logo can sit as high as the side margin.
+      config-page(margin: (top: 3em)),
+      config,
+    )
+    self.info += args.named()
+    let info = self.info
+    let line(size: 16pt, ..style, it) = if it != none {
+      block(spacing: .4em, text(size: size, ..style, it))
     }
-  })
-})
+    let body = {
+      place(top + right, image("/img/HM_Logo_Text_red.pdf", height: 2.5cm))
+      place(left + horizon, dx: 25%, dy: 10%, block(width: 75%, {
+        line(size: 22pt, weight: "bold", if uppercase {
+          upper(info.title)
+        } else {
+          info.title
+        })
+        v(.6em)
+        line(size: 18pt, style: "italic", info.subtitle)
+        v(1em)
+        line(info.author)
+        line(info.institution)
+        line(size: 14pt, utils.display-info-date(self))
+      }))
+      args.pos().join()
+    }
+    touying-slide(self: self, body)
+  },
+)
 
 /// Section slide, shown for each first-level heading.
 ///
