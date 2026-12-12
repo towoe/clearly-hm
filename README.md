@@ -53,7 +53,9 @@ A first-level heading starts a section, a second-level heading a slide. The
 package re-exports Touying, so `#pause`, `config-colors` and the rest of
 [its features](https://touying-typ.github.io) work without a second import.
 
-The main font is _Helvetica Neue_, with _Nimbus Sans_ as fallback.
+The main font is _Helvetica Neue_, with _Nimbus Sans_ as fallback. HM's own
+font is _Untitled Sans_, which HM members get from their department; with it
+installed, set `font: "Untitled Sans"`.
 
 ![Feature overview](examples/features.png)
 
@@ -148,7 +150,7 @@ use a darker or, on dark slides, lighter shade of it, following WCAG contrast.
 | `slide-centered("Title")[..]`               | `#slide(align: center + horizon)[..]`       |
 | `slide-split-2(..)`, `slide-split-1-2(..)`  | `#slide(composer: (1fr, 2fr))[..][..]`      |
 | `show-footer`, `show-footer-num-pages`      | `footer`, `footer-total`                    |
-| `title-slide(uppercase-title: false)`       | `title-slide(uppercase: false)`             |
+| `title-slide(uppercase-title: false)`       | `title-slide()`, capitals with `uppercase`  |
 | `content-overlay: bmftr-note(language: ..)` | `title-slide[#bmftr-note(lang: ..)]`        |
 | `colors.light-gray`                         | `colors.mid-gray`                           |
 | `colors.accent1` to `colors.accent4`        | the secondary colors, e.g. `colors.violet`  |

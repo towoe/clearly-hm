@@ -161,18 +161,18 @@
 /// - uppercase (bool): Whether to set the title in capitals.
 /// - args (arguments): Named values override `config-info` for this slide;
 ///   positional content is added on top, e.g. a placed logo.
-#let title-slide(config: (:), uppercase: true, ..args) = _cover-slide(
+#let title-slide(config: (:), uppercase: false, ..args) = _cover-slide(
   config: config,
   info: args.named(),
   self => {
     let info = self.info
-    _line(size: 22pt, weight: "bold", if uppercase {
+    _line(size: 28pt, weight: "bold", if uppercase {
       upper(info.title)
     } else {
       info.title
     })
-    v(.6em)
-    _line(size: 18pt, style: "italic", info.subtitle)
+    v(.4em)
+    _line(size: 20pt, info.subtitle)
     v(1em)
     _line(info.author)
     _line(size: 14pt, utils.display-info-date(self))
@@ -198,7 +198,7 @@
   info: args.named(),
   self => {
     let info = self.info
-    _line(size: 22pt, weight: "bold", if title == auto {
+    _line(size: 28pt, weight: "bold", if title == auto {
       context if text.lang == "de" [Vielen Dank] else [Thank you]
     } else {
       title
