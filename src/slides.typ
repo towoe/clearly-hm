@@ -87,14 +87,20 @@
   },
 )
 
-/// Section slide, shown for each first-level heading.
+/// Section slide, shown for each first-level heading: the section name above a
+/// progress line.
 ///
 /// - config (dictionary): Per-slide configuration.
 /// - body (none, content): Passed by touying.
 #let new-section-slide(config: (:), body) = touying-slide-wrapper(self => {
+  self = utils.merge-dicts(self, config-page(margin: (top: 3em)))
   let setting(body) = {
-    set align(horizon)
-    text(size: 22pt, weight: "bold", utils.display-current-heading(level: 1))
+    show: block.with(height: 100%, inset: (x: 10%, y: 25%))
+    block(
+      below: 1em,
+      text(size: 22pt, weight: "bold", utils.display-current-heading(level: 1)),
+    )
+    hm.progress-line(self)
     body
   }
   touying-slide(self: self, config: config, setting: setting, body)
