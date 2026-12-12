@@ -14,6 +14,8 @@
 /// - font (str, array): Font family; the first one installed is used.
 ///   Typst warns about each one that is missing.
 /// - size (length): Base text size.
+/// - align (alignment): Where content sits on a slide, e.g. `horizon` to
+///   center it vertically. A single slide can set its own `align`.
 /// - footer (bool): Whether content slides show the footer. A single slide can
 ///   change it with `config: config-store(footer: false)`.
 /// - footer-total (bool): Whether the footer shows the number of slides.
@@ -25,6 +27,7 @@
   aspect-ratio: "16-9",
   font: ("Helvetica Neue", "Nimbus Sans"),
   size: 16pt,
+  align: top,
   footer: true,
   footer-total: true,
   section-style: "progress",
@@ -77,6 +80,7 @@
       neutral-darkest: black,
     ),
     config-store(
+      align: align,
       footer: footer,
       footer-total: footer-total,
       section-style: section-style,

@@ -6,19 +6,31 @@
 
 /// Content slide with the slide title at the top.
 ///
+/// ```typst
+/// #slide(align: horizon, composer: (1fr, 2fr))[Left][Right]
+/// ```
+///
 /// - title (auto, none, content): The slide title. `auto` shows the current heading.
+/// - align (auto, alignment): Where the content sits below the title; `auto`
+///   takes the theme's `align`.
 /// - config (dictionary): Per-slide configuration, e.g. `config-page(fill: gray)`.
+/// - composer (auto, array, function): How several bodies are laid out; column
+///   widths such as `(1fr, 2fr)` set them side by side.
 /// - bodies (content): The slide content. Several bodies are set side by side.
 #let slide(
   title: auto,
+  align: auto,
   config: (:),
   repeat: auto,
   setting: body => body,
   composer: auto,
   ..bodies,
 ) = touying-slide-wrapper(self => {
+  if align != auto {
+    self.store.align = align
+  }
   let header(self) = {
-    set align(top)
+    set std.align(top)
     show: pad.with(top: 3em)
     set text(size: 28pt, weight: "bold", fill: self.colors.neutral-darkest)
     if title == auto {
@@ -31,11 +43,16 @@
     self,
     config-page(header: header, footer: hm.footer),
   )
+  let setting-with-align(body) = {
+    show: std.align.with(self.store.align)
+    show: setting
+    body
+  }
   touying-slide(
     self: self,
     config: config,
     repeat: repeat,
-    setting: setting,
+    setting: setting-with-align,
     composer: composer,
     ..bodies,
   )
