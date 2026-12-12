@@ -71,3 +71,21 @@
     })
   }
 }
+
+/// Funding note with the BMFTR logo, placed at the bottom right of the slide.
+///
+/// - lang (auto, str): `"de"` or `"en"`; `auto` follows the document language.
+/// - dx (length): Horizontal offset from the bottom right corner.
+/// - dy (length): Vertical offset from the bottom right corner.
+#let bmftr-note(lang: auto, dx: 0pt, dy: 0pt) = context {
+  let lang = if lang == auto { text.lang } else { lang }
+  let (note, logo) = if lang == "de" {
+    ([Gefördert durch], "/img/BMFTR_Logo_DE.svg")
+  } else {
+    ([Funded by], "/img/BMFTR_Logo_EN.svg")
+  }
+  place(bottom + right, dx: dx, dy: dy, stack(
+    align(left, text(size: 8pt, note)),
+    image(logo, width: 6cm),
+  ))
+}

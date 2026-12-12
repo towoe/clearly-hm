@@ -76,3 +76,16 @@
   - When creating documents with Typst, the content is much more in focus
     compared to LaTeX.
 ]
+
+= Features
+
+#title-slide(
+  title: [Title slide with overwritten values],
+  subtitle: [Adding the BMFTR logo],
+  uppercase: false,
+  author: none,
+  institution: none,
+  date: none,
+)[
+  #bmftr-note()
+]

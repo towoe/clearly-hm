@@ -5,3 +5,4 @@
 #import "colors.typ": colors
 #import "theme.typ": clearly-hm-theme
 #import "slides.typ": new-section-slide, outline-slide, slide, title-slide
+#import "components.typ": bmftr-note
