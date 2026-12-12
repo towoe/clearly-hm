@@ -92,6 +92,22 @@
   - Any color works, e.g. `panel: colors.red`
 ]
 
+== Picture panel
+
+// The gradient stands in for a picture such as `image("lab.jpg")`.
+#slide(
+  composer: (1fr, 2fr),
+  align: horizon,
+  panel: rect(
+    width: 100%,
+    height: 100%,
+    fill: gradient.linear(colors.red, colors.blue, angle: 30deg),
+  ),
+)[
+  - Content as `panel` takes the first column
+  - Images are cropped to cover it
+]
+
 #focus-slide[A focus slide makes one point]
 
 = Features

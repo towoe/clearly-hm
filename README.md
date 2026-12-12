@@ -79,6 +79,7 @@ Layouts are options of `slide`:
 #slide(composer: (1fr, 2fr))[Narrow column][Wide column]
 #slide(composer: (1fr, 2fr), align: horizon)[Each column][centered on its own]
 #slide(composer: (1fr, 2fr), panel: colors.light-gray)[On a panel][Beside it]
+#slide(composer: (1fr, 2fr), panel: image("lab.jpg"))[Beside the picture]
 #slide(config: config-store(footer: false))[No footer]
 ```
 

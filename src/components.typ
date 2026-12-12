@@ -62,6 +62,18 @@
   on-fill(self, fill, body),
 )
 
+/// `body`, usually an image, filling its column and the page margin to its left.
+/// Images are cropped to cover it.
+#let picture(body) = context pad(left: -page.margin.left, block(
+  width: 100%,
+  height: 100%,
+  clip: true,
+  {
+    set image(width: 100%, height: 100%, fit: "cover")
+    body
+  },
+))
+
 // Joins two pieces of information with a dash, skipping the second if missing.
 #let _join(first, second) = if second in (none, []) {
   first

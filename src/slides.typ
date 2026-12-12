@@ -17,8 +17,9 @@
 /// - config (dictionary): Per-slide configuration, e.g. `config-page(fill: gray)`.
 /// - composer (auto, array, function): How several bodies are laid out; column
 ///   widths such as `(1fr, 2fr)` set them side by side, each as tall as the slide.
-/// - panel (none, color): Fill of a panel behind the first body, reaching to the
-///   left edge of the page, e.g. `colors.light-gray` with `composer: (1fr, 2fr)`.
+/// - panel (none, color, content): A panel in the first column, reaching to the
+///   left edge of the page. A color, e.g. `colors.light-gray`, fills it behind the
+///   first body; content such as `image("lab.jpg")` covers it, before the bodies.
 /// - bodies (content): The slide content. Several bodies are set side by side.
 #let slide(
   title: auto,
@@ -74,6 +75,8 @@
   }
   let composer = if panel == none {
     composer
+  } else if type(panel) != color {
+    (..bodies) => composer(hm.picture(panel), ..bodies)
   } else {
     // The other columns get the panel's inset, so their content lines up.
     (first, ..rest) => composer(
