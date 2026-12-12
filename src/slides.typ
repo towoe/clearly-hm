@@ -106,9 +106,11 @@
   block(spacing: .4em, text(size: size, ..style, it))
 }
 
-// A slide in the layout of the title slide, which does not count as a slide: the
-// HM logo at the top right, and `lines(self)` below the middle, indented by a
-// quarter. `info` overrides `config-info`; `extra` content is added on top.
+// A slide in the layout of the title slide, which does not count as a slide, after
+// the design guidelines: the HM name in four lines at the top left with the
+// institution beside it, `lines(self)` below them, indented by a quarter, and a
+// large HM logo at the bottom left. `info` overrides `config-info`; `extra`
+// content is added on top.
 #let _cover-slide(
   config: (:),
   info: (:),
@@ -120,25 +122,35 @@
     self = utils.merge-dicts(
       self,
       config-common(freeze-slide-counter: true),
-      // No slide title, so the logo can sit as high as the side margin.
-      config-page(fill: self.colors.neutral-lightest, margin: (top: 3em)),
+      // No slide title or footer, so the margins are even.
+      config-page(fill: self.colors.neutral-lightest, margin: (y: 3em)),
       config,
     )
     self.info += info
     let body = {
-      place(top + right, hm-logo(
+      {
+        set text(size: 14pt)
+        set par(leading: .45em)
+        grid(
+          // A quarter each, so a long institution wraps like the name and starts
+          // where the title does.
+          columns: (25%, 25%),
+          [Hochschule\ München\ University of\ Applied Sciences],
+          self.info.institution,
+        )
+      }
+      place(left + horizon, dx: 25%, block(width: 75%, lines(self)))
+      place(bottom + left, hm-logo(
         fill: logo-fill(self.colors.primary, self.colors.neutral-lightest),
-        wordmark: true,
-        height: 1.67cm,
+        height: 3cm,
       ))
-      place(left + horizon, dx: 25%, dy: 10%, block(width: 75%, lines(self)))
       extra.pos().join()
     }
     touying-slide(self: self, setting: hm.content-style.with(self), body)
   },
 )
 
-/// Title slide with the HM logo, filled from `config-info`. It does not count as
+/// Title slide with the HM name and logo, filled from `config-info`. It does not count as
 /// a slide.
 ///
 /// ```typst
@@ -163,14 +175,13 @@
     _line(size: 18pt, style: "italic", info.subtitle)
     v(1em)
     _line(info.author)
-    _line(info.institution)
     _line(size: 14pt, utils.display-info-date(self))
   },
   ..args.pos(),
 )
 
 /// Closing slide in the layout of the title slide: a thank-you line, then the
-/// author, institution and contact from `config-info`. It does not count as a
+/// author and contact from `config-info`. It does not count as a
 /// slide.
 ///
 /// ```typst
@@ -194,7 +205,6 @@
     })
     v(1em)
     _line(info.author)
-    _line(info.institution)
     _line(size: 14pt, info.contact)
   },
   ..args.pos(),

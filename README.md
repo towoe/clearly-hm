@@ -34,7 +34,7 @@ Or add the theme to a document:
     title: [Project Title],
     subtitle: [Subtitle],
     author: [Your Name],
-    institution: [Hochschule München],
+    institution: [Fakultät für Informatik und Mathematik],
     date: datetime.today(),
   ),
 )
