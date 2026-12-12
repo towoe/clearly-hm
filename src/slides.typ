@@ -2,6 +2,7 @@
 // reads the current configuration from `self` and accepts a per-slide `config`.
 
 #import "@preview/touying:0.8.1": *
+#import "components.typ" as hm
 
 /// Content slide with the slide title at the top.
 ///
@@ -26,7 +27,10 @@
       title
     }
   }
-  let self = utils.merge-dicts(self, config-page(header: header))
+  let self = utils.merge-dicts(
+    self,
+    config-page(header: header, footer: hm.footer),
+  )
   touying-slide(
     self: self,
     config: config,
