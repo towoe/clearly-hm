@@ -92,7 +92,7 @@ Layouts are options of `slide`:
 | `aspect-ratio`  | `"16-9"`     | `"16-9"` or `"4-3"`                               |
 | `font`          | Helvetica    | Font family, the first one installed is used      |
 | `size`          | `16pt`       | Base text size                                    |
-| `faculty`       | `none`       | Faculty code such as `"FK07"` for its color       |
+| `faculty`       | `none`       | Faculty code such as `"FK07"` for color and name  |
 | `dark`          | `false`      | White text on a black background                  |
 | `align`         | `top`        | Where content sits on a slide                     |
 | `footer`        | `true`       | Footer on content slides                          |
@@ -120,9 +120,10 @@ Panels and focus slides choose black or white text by contrast; set it with
 The HM logo takes the primary color on white pages, and black or white on gray,
 colored and dark ones.
 
-`faculty: "FK07"` uses the color of a faculty instead, as on its website.
-The codes are `FK01` to `FK14`, `MUC.DAI` and `MUC.HEALTH`; `faculties` maps
-them to their colors. `dark: true` sets white text on black.
+`faculty: "FK07"` uses the color of a faculty instead, as on its website, and
+its name as `institution` unless `config-info` sets one. The codes are `FK01` to
+`FK14`, `MUC.DAI` and `MUC.HEALTH`; `faculties` maps them to their `color` and
+`name`. `dark: true` sets white text on black.
 
 ```typst
 #show: clearly-hm-theme.with(faculty: "FK07", dark: true)
