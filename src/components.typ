@@ -4,7 +4,9 @@
 #import "@preview/touying:0.8.1": *
 
 // Joins two pieces of information with a dash, skipping the second if missing.
-#let _join(first, second) = if second in (none, []) { first } else {
+#let _join(first, second) = if second in (none, []) {
+  first
+} else {
   first + [ -- ] + second
 }
 
@@ -37,3 +39,10 @@
     }),
   )
 }
+
+/// Thin bar showing how far the presentation has progressed.
+#let progress-line(self) = components.progress-bar(
+  height: 2pt,
+  self.colors.primary,
+  self.colors.neutral-light,
+)
