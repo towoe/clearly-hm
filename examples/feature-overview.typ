@@ -46,10 +46,33 @@
 
 = Layouts
 
+== Vertically centered
+
+#slide(align: horizon)[
+  - `align` places the content below the title.
+]
+
+== Centered
+
+#slide(align: center + horizon)[
+  #text(size: 24pt)[Make a nice statement]
+]
+
 == Columns
 
 #slide[
-  - Left
+  - Several bodies are set side by side.
 ][
-  - Right
+  - Each one is a column of equal width.
+]
+
+== Uneven columns
+
+#slide(composer: (1fr, 2fr))[
+  - Short statements
+  - Typst is powerful
+][
+  - Here we need more space for longer explanations
+  - When creating documents with Typst, the content is much more in focus
+    compared to LaTeX.
 ]
