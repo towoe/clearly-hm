@@ -159,3 +159,18 @@
     )
   },
 )
+
+/// Speaker-note panel: the slide title on a red band above the notes. Touying
+/// does the layout.
+#let notes(self: none, ..args) = touying-notes(
+  self: self,
+  header: self => pad(x: 2em, y: 1em, text(
+    size: 22pt,
+    weight: "bold",
+    fill: self.colors.neutral-lightest,
+    utils.display-current-heading(depth: self.slide-level),
+  )),
+  header-fill: self.colors.primary,
+  fill: self.colors.neutral-lightest,
+  ..args,
+)

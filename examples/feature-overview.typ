@@ -22,6 +22,11 @@
 - Touying for creating presentations
 - HM theme, because logos and colors are nice
 
+#speaker-note[
+  Notes show on a second screen with
+  `config-common(show-notes-on-second-screen: right)`.
+]
+
 = Project Status <touying:skip>
 
 == Status
