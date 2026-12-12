@@ -42,7 +42,7 @@
   ..args,
   body,
 ) = {
-  set text(font: font, weight: "light", size: size)
+  set text(font: font, size: size)
 
   show: touying-slides.with(
     config-page(
