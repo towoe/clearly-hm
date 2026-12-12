@@ -18,6 +18,6 @@
 
 - `faculty: "FK07"` takes the color of the faculty
   - Markers, lines and #alert[highlights] follow it
-- `dark: true` turns the background black
+- `dark: true` turns the background dark
 
 = Dark variant

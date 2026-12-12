@@ -95,7 +95,7 @@ Layouts are options of `slide`:
 | `font`          | Helvetica    | Font family, the first one installed is used      |
 | `size`          | `16pt`       | Base text size                                    |
 | `faculty`       | `none`       | Faculty code such as `"FK07"` for color and name  |
-| `dark`          | `false`      | White text on a black background                  |
+| `dark`          | `false`      | Light text on a dark background                   |
 | `align`         | `top`        | Where content sits on a slide                     |
 | `footer`        | `true`       | Footer on content slides                          |
 | `footer-total`  | `true`       | Number of slides in the footer                    |
@@ -125,7 +125,8 @@ colored and dark ones.
 `faculty: "FK07"` uses the color of a faculty instead, as on its website, and
 its name as `institution` unless `config-info` sets one. The codes are `FK01` to
 `FK14`, `MUC.DAI` and `MUC.HEALTH`; `faculties` maps them to their `color` and
-`name`. `dark: true` sets white text on black.
+`name`. `dark: true` sets light gray text on a near-black background, as
+HM's website does for dark sections.
 
 ```typst
 #show: clearly-hm-theme.with(faculty: "FK07", dark: true)
