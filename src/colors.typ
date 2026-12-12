@@ -14,6 +14,26 @@
   accent4: rgb(55, 106, 0),
 )
 
+/// Neutral colors for touying's `config-colors`, on a white or a black
+/// background. They are roles rather than shades: `neutral-lightest` is the
+/// background, `neutral-darkest` the text, `neutral-dark` muted text and
+/// `neutral-light` lines.
+#let neutrals(dark: false) = if dark {
+  (
+    neutral-lightest: black,
+    neutral-light: colors.dark-gray,
+    neutral-dark: colors.light-gray,
+    neutral-darkest: white,
+  )
+} else {
+  (
+    neutral-lightest: white,
+    neutral-light: colors.light-gray,
+    neutral-dark: colors.dark-gray,
+    neutral-darkest: black,
+  )
+}
+
 /// Relative luminance of a color after WCAG 2.1, from 0 for black to 1 for
 /// white.
 #let luminance(fill) = {

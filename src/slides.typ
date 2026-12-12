@@ -42,7 +42,11 @@
   }
   let self = utils.merge-dicts(
     self,
-    config-page(header: header, footer: hm.footer),
+    config-page(
+      fill: self.colors.neutral-lightest,
+      header: header,
+      footer: hm.footer,
+    ),
   )
   let setting-with-align(body) = {
     show: std.align.with(self.store.align)
@@ -76,7 +80,7 @@
       self,
       config-common(freeze-slide-counter: true),
       // No slide title, so the logo can sit as high as the side margin.
-      config-page(margin: (top: 3em)),
+      config-page(fill: self.colors.neutral-lightest, margin: (top: 3em)),
       config,
     )
     self.info += args.named()
@@ -112,7 +116,11 @@
 /// - config (dictionary): Per-slide configuration.
 /// - body (none, content): Passed by touying.
 #let new-section-slide(config: (:), body) = touying-slide-wrapper(self => {
-  self = utils.merge-dicts(self, config-page(margin: (top: 3em)), config)
+  self = utils.merge-dicts(
+    self,
+    config-page(fill: self.colors.neutral-lightest, margin: (top: 3em)),
+    config,
+  )
   let style = self.store.section-style
   assert(
     style in ("progress", "outline"),

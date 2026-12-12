@@ -77,6 +77,7 @@ Layouts are options of `slide`:
 | `font`          | Helvetica    | Font family, the first one installed is used      |
 | `size`          | `16pt`       | Base text size                                    |
 | `faculty`       | `none`       | Faculty code such as `"FK07"` for its color       |
+| `dark`          | `false`      | White text on a black background                  |
 | `align`         | `top`        | Where content sits on a slide                     |
 | `footer`        | `true`       | Footer on content slides                          |
 | `footer-total`  | `true`       | Number of slides in the footer                    |
