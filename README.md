@@ -6,6 +6,16 @@ Applied Sciences.
 
 ![Title page](thumbnail.png)
 
+## Install
+
+Nothing to install: Typst downloads `@preview/clearly-hm` on first use. To use
+this checkout instead, before a release, link it as a local package; this needs
+[just](https://just.systems) and [jq](https://jqlang.org).
+
+```sh
+just install   # link this checkout as @local/clearly-hm:0.1.1
+```
+
 ## Usage
 
 Start a new presentation from the template:

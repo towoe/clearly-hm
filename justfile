@@ -5,6 +5,10 @@ set positional-arguments
 # Package version, read from `typst.toml`.
 version := `sed -n 's/^version = "\(.*\)"/\1/p' typst.toml`
 
+# Typst's local package directory, where `@local/clearly-hm` resolves. Asked from
+# Typst, which follows the platform's convention or `TYPST_PACKAGE_PATH`.
+packages := `typst info -f json | jq -r '.packages."package-path"'` / "local"
+
 # Typst files that use the package.
 documents := "template/slides.typ examples/feature-overview.typ examples/variants.typ"
 
@@ -37,6 +41,11 @@ check:
         exit 1
       fi
     done
+
+# Link this checkout into Typst's local packages, as `@local/clearly-hm`.
+install:
+    mkdir -p "{{ packages }}/clearly-hm"
+    ln -sfn "{{ justfile_directory() }}" "{{ packages }}/clearly-hm/{{ version }}"
 
 # Format all tracked Typst files.
 [group("dev")]
