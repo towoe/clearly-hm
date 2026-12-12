@@ -77,7 +77,7 @@ More in the [feature overview](examples/feature-overview.typ)
 
 Layouts are options of `slide`:
 
-```typst
+```typst no-run
 #slide(align: horizon)[Vertically centered]
 #slide(align: center + horizon)[Centered]
 #slide(composer: (1fr, 2fr))[Narrow column][Wide column]
@@ -103,7 +103,7 @@ Layouts are options of `slide`:
 
 Store options can change for the rest of the presentation:
 
-```typst
+```typst no-run
 #show: touying-set-config.with(config-store(section-style: "outline"))
 ```
 
@@ -129,7 +129,7 @@ its name as `institution` unless `config-info` sets one: German with
 `name` by language, `de` and `en`. `dark: true` sets light gray text on a near-black background, as
 HM's website does for dark sections.
 
-```typst
+```typst no-run
 #show: clearly-hm-theme.with(faculty: "FK07", dark: true)
 ```
 
