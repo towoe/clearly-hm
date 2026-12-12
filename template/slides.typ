@@ -1,6 +1,7 @@
 #import "@preview/clearly-hm:0.1.1": *
 
 #show: clearly-hm-theme.with(
+  // faculty: "FK07",
   config-info(
     title: [The Title],
     author: [From You],
@@ -14,3 +15,5 @@
 == First Slide Title
 
 - Content
+
+#ending-slide()
