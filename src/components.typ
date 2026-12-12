@@ -38,12 +38,19 @@
 }
 
 /// `body` styled for a background of `fill` instead of the page: text,
-/// headings, markers and alerts take colors that read well on it.
-#let on-fill(self, fill, body) = {
+/// headings, markers and alerts take colors that read well on it. A `text-fill`
+/// color replaces them for text, headings and markers.
+#let on-fill(self, fill, text-fill: auto, body) = {
   let on = self
   on.colors.neutral-lightest = fill
-  on.colors.neutral-darkest = text-on(fill)
-  on.colors.neutral-dark = readable(self.colors.neutral-dark, fill)
+  if text-fill == auto {
+    on.colors.neutral-darkest = text-on(fill)
+    on.colors.neutral-dark = readable(self.colors.neutral-dark, fill)
+  } else {
+    on.colors.neutral-darkest = text-fill
+    on.colors.neutral-dark = text-fill
+    on.colors.primary = text-fill
+  }
   // `alert` colors its text for the page, so it is recolored here.
   show text.where(fill: accent(self, ratio: 4.5)): set text(
     fill: accent(on, ratio: 4.5),
@@ -52,14 +59,15 @@
   body
 }
 
-/// `body` on a panel of `fill` that reaches to the left edge of the page.
-#let panel(self, fill, body) = context block(
+/// `body` on a panel of `fill` that reaches to the left edge of the page, styled
+/// as by `on-fill`.
+#let panel(self, fill, text-fill: auto, body) = context block(
   fill: fill,
   width: 100%,
   height: 100%,
   outset: (left: page.margin.left),
   inset: (right: 1em, y: 1em),
-  on-fill(self, fill, body),
+  on-fill(self, fill, text-fill: text-fill, body),
 )
 
 /// `body`, usually an image, filling its column and the page margin to its left.

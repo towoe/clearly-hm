@@ -111,6 +111,8 @@ Store options can change for the rest of the presentation:
 with `config-colors(primary: colors.blue)`.
 `neutral-darkest` is the text color and `neutral-lightest` the background; a
 single slide takes its own with `#slide(config: config-colors(..))[..]`.
+Panels and focus slides choose black or white text by contrast; set it with
+`#slide(panel: colors.red, panel-text: white)` or `#focus-slide(text: white)`.
 
 `faculty: "FK07"` uses the color of a faculty instead, as on its website.
 The codes are `FK01` to `FK14`, `MUC.DAI` and `MUC.HEALTH`; `faculties` maps
