@@ -3,6 +3,7 @@
 
 #import "@preview/touying:0.8.1": *
 #import "colors.typ": luminance, readable, text-on
+#import "logo.typ": hm-logo, logo-fill
 
 /// The primary color, adjusted to stand out on the background with at least
 /// `ratio` contrast: 3 for graphics, 4.5 for text.
@@ -95,7 +96,7 @@
   if short == auto { info.at(key) } else { short }
 }
 
-/// Footer with the HM logo, title and author, and the slide number. Shows
+/// Footer with the HM logo in the primary color, title and author, and the slide number. Shows
 /// nothing when `self.store.footer` is `false`.
 #let footer(self) = {
   if not self.store.footer { return }
@@ -103,7 +104,10 @@
   let info = self.info
   grid(
     columns: (1fr, 6fr, 1fr),
-    image("/img/HM_Logo.svg", height: 22pt),
+    hm-logo(
+      fill: logo-fill(self.colors.primary, self.colors.neutral-lightest),
+      height: 20pt,
+    ),
     {
       text(weight: "bold", _join(_short(info, "title"), _short(
         info,

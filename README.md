@@ -71,6 +71,7 @@ More in the [feature overview](examples/feature-overview.typ)
 | `focus-slide`       | One statement on a full page in the primary color           |
 | `ending-slide`      | Thank-you slide with `contact` from `config-info`            |
 | `bmftr-note`        | BMFTR funding note, e.g. `#title-slide[#bmftr-note()]`      |
+| `hm-logo`           | HM logo in any color, e.g. `#hm-logo(fill: black)`          |
 
 Layouts are options of `slide`:
 
@@ -115,6 +116,9 @@ Store options can change for the rest of the presentation:
 single slide takes its own with `#slide(config: config-colors(..))[..]`.
 Panels and focus slides choose black or white text by contrast; set it with
 `#slide(panel: colors.red, panel-text: white)` or `#focus-slide(text: white)`.
+
+The HM logo takes the primary color on white pages, and black or white on gray,
+colored and dark ones.
 
 `faculty: "FK07"` uses the color of a faculty instead, as on its website.
 The codes are `FK01` to `FK14`, `MUC.DAI` and `MUC.HEALTH`; `faculties` maps

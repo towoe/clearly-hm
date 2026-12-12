@@ -1,19 +1,18 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<!-- Created with Inkscape (http://www.inkscape.org/) by Marsupilami -->
-<svg
-   xmlns:svg="http://www.w3.org/2000/svg"
-   xmlns="http://www.w3.org/2000/svg"
-   id="svg280"
-   version="1.1"
-   width="1024"
-   height="386"
-   viewBox="-2.54261811 -2.54261811 238.15554622 89.83917322">
-  <defs
-     id="defs277" />
-  <path
-     id="path40"
-     d="m 84.75195,0 v 84.75389 h 9.73437 v -74.3086 h 0.23633 l 28.19336,74.3086 h 8.30664 l 28.19532,-74.3086 h 0.23632 v 74.3086 h 9.84961 V 0 h -15.1914 l -26.76953,71.45899 h -0.23243 L 100.53906,0 Z m 137.72461,0 -31.7832,10.59379 10.59375,31.7832 31.7832,-10.5938 z M 0,0.002 v 84.75194 h 10.20703 v -38.8164 h 50.21289 v 38.8164 H 70.62695 V 0.002 H 60.41992 V 37.39264 H 10.20703 V 0.002 Z"
-     style="fill:#fc5555;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333325" />
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 24.1.2, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Ebene_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 138.188995 63.779526" style="enable-background:new 0 0 138.188995 63.779526;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#FC5555;}
+</style>
+<g>
+	
+		<rect x="108.525444" y="12.856152" transform="matrix(0.948683 -0.316228 0.316228 0.948683 -0.722535 38.067223)" class="st0" width="16.807381" height="16.807381"/>
+	<polygon class="st0" points="40.94191,29.388807 15.75087,29.388807 15.75087,10.629921 10.629898,10.629921 10.629898,53.149605 
+		15.75087,53.149605 15.75087,33.676739 40.94191,33.676739 40.94191,53.149605 46.062881,53.149605 46.062881,10.629921 
+		40.94191,10.629921 	"/>
+	<polygon class="st0" points="74.616943,46.479675 74.499931,46.479675 61.069721,10.629921 53.149605,10.629921 
+		53.149605,53.149605 58.032684,53.149605 58.032684,15.870908 58.151703,15.870908 72.295921,53.149605 76.462982,53.149605 
+		90.608231,15.870908 90.727257,15.870908 90.727257,53.149605 95.669289,53.149605 95.669289,10.629921 88.047218,10.629921 	"/>
+</g>
 </svg>
-<!-- version: 20171223, original size: 233.07031 84.753937, border: 3% -->
