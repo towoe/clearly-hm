@@ -9,7 +9,6 @@
   config-info(
     title: [Color Variants],
     author: [Tobias Wölfel],
-    institution: [Hochschule München],
   ),
 )
 

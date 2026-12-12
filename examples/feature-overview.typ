@@ -5,7 +5,6 @@
     title: [Project Typst HM Presentation Theme],
     subtitle: [Getting Started with Touying],
     author: [Tobias Wölfel],
-    institution: [Hochschule München],
     date: datetime.today(),
   ),
 )
