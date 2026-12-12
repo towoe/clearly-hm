@@ -1,29 +1,18 @@
-create-feature-preview: extract-images combine-images resize-image compress-image remove-tmp
+# Render the preview images of the README from the examples.
 
-extract-images:
-    typst compile \
-      --format=png \
-      --pages '1-4' \
-      --ppi 250 feature-overview.typ \
-      --root .. \
-      'features_{p}.png'
+# Pages of `feature-overview.typ` shown in `features.png`.
+pages := "1-4"
 
-combine-images:
-    magick montage \
-      features_1.png features_2.png features_3.png features_4.png \
-      -tile 2x2 \
-      -geometry +3+3 \
-      -background black \
-      tmp.png
-
-resize-image:
-    magick \
-      tmp.png \
-      -resize 1080x \
-      features.png
-
-compress-image:
+# Render the feature overview into `features.png`.
+[group("docs")]
+preview:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+    {{ just_executable() }} --justfile ../justfile typst compile \
+      --format png --pages '{{ pages }}' --ppi 250 \
+      feature-overview.typ "$tmp/features_{p}.png"
+    magick montage "$tmp"/features_*.png -tile 2x2 -geometry +3+3 -background black "$tmp/tmp.png"
+    magick "$tmp/tmp.png" -resize 1080x features.png
     oxipng -o 4 --strip safe --alpha features.png
-
-remove-tmp:
-    rm tmp.png features_1.png features_2.png features_3.png features_4.png
