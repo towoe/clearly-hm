@@ -2,6 +2,7 @@
 
 #import "@preview/touying:0.8.1": *
 #import "colors.typ": colors
+#import "faculties.typ": faculty-color
 #import "slides.typ": new-section-slide, notes, slide
 
 /// HM presentation theme.
@@ -14,6 +15,8 @@
 /// - font (str, array): Font family; the first one installed is used.
 ///   Typst warns about each one that is missing.
 /// - size (length): Base text size.
+/// - faculty (none, str): Faculty code such as `"FK07"` or `"MUC.DAI"`, whose
+///   color replaces the HM red as primary color.
 /// - align (alignment): Where content sits on a slide, e.g. `horizon` to
 ///   center it vertically. A single slide can set its own `align`.
 /// - footer (bool): Whether content slides show the footer. A single slide can
@@ -27,6 +30,7 @@
   aspect-ratio: "16-9",
   font: ("Helvetica Neue", "Nimbus Sans"),
   size: 16pt,
+  faculty: none,
   align: top,
   footer: true,
   footer-total: true,
@@ -74,7 +78,11 @@
       alert: utils.alert-with-primary-color,
     ),
     config-colors(
-      primary: colors.red,
+      primary: if faculty == none {
+        colors.red
+      } else {
+        faculty-color(faculty)
+      },
       neutral-lightest: white,
       neutral-light: colors.light-gray,
       neutral-dark: colors.dark-gray,
