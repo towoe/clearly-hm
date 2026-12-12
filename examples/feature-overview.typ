@@ -92,6 +92,8 @@
   - Any color works, e.g. `panel: colors.red`
 ]
 
+#focus-slide[A focus slide makes one point]
+
 = Features
 
 #title-slide(
