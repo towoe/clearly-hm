@@ -60,20 +60,34 @@
   body
 }
 
+// The page's left margin. Typst gives one length when all sides are equal, and
+// `auto` is its default of 2.5/21 of the shorter side. Needs context.
+#let _margin-left() = {
+  let margin = page.margin
+  if type(margin) == dictionary {
+    margin = margin.left
+  }
+  if margin == auto {
+    2.5 / 21 * calc.min(page.width, page.height)
+  } else {
+    margin
+  }
+}
+
 /// `body` on a panel of `fill` that reaches to the left edge of the page, styled
 /// as by `on-fill`.
 #let panel(self, fill, text-fill: auto, body) = context block(
   fill: fill,
   width: 100%,
   height: 100%,
-  outset: (left: page.margin.left),
+  outset: (left: _margin-left()),
   inset: (right: 1em, y: 1em),
   on-fill(self, fill, text-fill: text-fill, body),
 )
 
 /// `body`, usually an image, filling its column and the page margin to its left.
 /// Images are cropped to cover it.
-#let picture(body) = context pad(left: -page.margin.left, block(
+#let picture(body) = context pad(left: -_margin-left(), block(
   width: 100%,
   height: 100%,
   clip: true,
