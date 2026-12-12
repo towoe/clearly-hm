@@ -44,8 +44,7 @@
     self,
     config-page(fill: self.colors.neutral-lightest, footer: hm.footer),
   )
-  // The title sits in the content, so a long one pushes the body down; the body
-  // takes the rest of the slide.
+  // The title sits in the content, so a long one pushes the body down.
   let setting-with-title(body) = {
     let title = if title == auto {
       utils.display-current-heading(depth: self.slide-level)
@@ -61,18 +60,33 @@
     if title == none {
       return body
     }
-    grid(
-      columns: 1fr,
-      rows: (auto, 1fr),
-      row-gutter: 1.25em,
-      text(
-        size: 28pt,
-        weight: "bold",
-        fill: self.colors.neutral-darkest,
-        title,
-      ),
-      body,
+    let title = text(
+      size: 28pt,
+      weight: "bold",
+      fill: self.colors.neutral-darkest,
+      title,
     )
+    let gutter = 1.25em
+    // A body that fits takes the rest of the slide, so it aligns and relative
+    // heights fill it. A taller one could not break there, so it continues on
+    // further pages instead, below the title again.
+    context {
+      let (width, height) = hm.content-size()
+      let room = (
+        height - measure(title, width: width).height - gutter.to-absolute()
+      )
+      if measure(body, width: width).height <= room {
+        grid(
+          columns: 1fr,
+          rows: (auto, 1fr),
+          row-gutter: gutter,
+          title,
+          body,
+        )
+      } else {
+        grid(columns: 1fr, row-gutter: gutter, grid.header(title), body)
+      }
+    }
   }
   // Columns fill the slide height and align on their own, so `horizon` centers
   // each one. A function composer is used as given.
