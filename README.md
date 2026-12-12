@@ -76,6 +76,7 @@ Layouts are options of `slide`:
 | `aspect-ratio`  | `"16-9"`     | `"16-9"` or `"4-3"`                               |
 | `font`          | Helvetica    | Font family, the first one installed is used      |
 | `size`          | `16pt`       | Base text size                                    |
+| `faculty`       | `none`       | Faculty code such as `"FK07"` for its color       |
 | `align`         | `top`        | Where content sits on a slide                     |
 | `footer`        | `true`       | Footer on content slides                          |
 | `footer-total`  | `true`       | Number of slides in the footer                    |
@@ -92,6 +93,10 @@ Store options can change for the rest of the presentation:
 `colors` holds the HM palette: `red`, `blue`, `green`, `yellow`, `dark-gray`,
 `light-gray` and `accent1` to `accent4`. Red is the primary color; pick another
 with `config-colors(primary: colors.blue)`.
+
+`faculty: "FK07"` uses the color of a faculty instead, as on its website.
+The codes are `FK01` to `FK14`, `MUC.DAI` and `MUC.HEALTH`; `faculties` maps
+them to their colors.
 
 ## Migrating from 0.1
 
