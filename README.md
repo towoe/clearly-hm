@@ -109,6 +109,8 @@ Store options can change for the rest of the presentation:
 `colors` holds the HM palette: `red`, `blue`, `green`, `yellow`, `dark-gray`,
 `light-gray` and `accent1` to `accent4`. Red is the primary color; pick another
 with `config-colors(primary: colors.blue)`.
+`neutral-darkest` is the text color and `neutral-lightest` the background; a
+single slide takes its own with `#slide(config: config-colors(..))[..]`.
 
 `faculty: "FK07"` uses the color of a faculty instead, as on its website.
 The codes are `FK01` to `FK14`, `MUC.DAI` and `MUC.HEALTH`; `faculties` maps

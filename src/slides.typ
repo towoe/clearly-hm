@@ -1,5 +1,6 @@
 // Slide functions of the theme. Each one builds on `touying-slide-wrapper`, so it
 // reads the current configuration from `self` and accepts a per-slide `config`.
+// That `config` is merged into `self` first, so its colors reach the content.
 
 #import "@preview/touying:0.8.1": *
 #import "colors.typ": text-on
@@ -31,6 +32,7 @@
   composer: auto,
   ..bodies,
 ) = touying-slide-wrapper(self => {
+  self = utils.merge-dicts(self, config)
   if align != auto {
     self.store.align = align
   }
@@ -53,6 +55,7 @@
     ),
   )
   let setting-with-align(body) = {
+    show: hm.content-style.with(self)
     show: std.align.with(self.store.align)
     show: setting
     body
@@ -109,6 +112,7 @@
   ..extra,
 ) = touying-slide-wrapper(
   self => {
+    self = utils.merge-dicts(self, config)
     self = utils.merge-dicts(
       self,
       config-common(freeze-slide-counter: true),
@@ -122,7 +126,7 @@
       place(left + horizon, dx: 25%, dy: 10%, block(width: 75%, lines(self)))
       extra.pos().join()
     }
-    touying-slide(self: self, body)
+    touying-slide(self: self, setting: hm.content-style.with(self), body)
   },
 )
 
@@ -195,6 +199,7 @@
 /// - config (dictionary): Per-slide configuration.
 /// - body (none, content): Passed by touying.
 #let new-section-slide(config: (:), body) = touying-slide-wrapper(self => {
+  self = utils.merge-dicts(self, config)
   self = utils.merge-dicts(
     self,
     config-page(fill: self.colors.neutral-lightest, margin: (top: 3em)),
@@ -206,7 +211,7 @@
     message: "section-style must be \"progress\" or \"outline\", not "
       + repr(style),
   )
-  let setting(body) = if style == "progress" {
+  let section(body) = if style == "progress" {
     show: block.with(height: 100%, inset: (x: 10%, y: 25%))
     block(
       below: 1em,
@@ -221,6 +226,10 @@
     body
     v(1fr)
     hm.progress-line(self)
+  }
+  let setting(body) = {
+    show: hm.content-style.with(self)
+    section(body)
   }
   touying-slide(self: self, setting: setting, body)
 })
@@ -265,6 +274,7 @@
   fill: auto,
   body,
 ) = touying-slide-wrapper(self => {
+  self = utils.merge-dicts(self, config)
   let fill = if fill == auto { self.colors.primary } else { fill }
   self = utils.merge-dicts(
     self,

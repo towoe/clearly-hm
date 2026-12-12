@@ -59,6 +59,7 @@
       zero-margin-footer: false,
     ),
     config-methods(
+      // Each slide applies it too, with its own colors.
       init: (self: none, body) => {
         show: hm.content-style.with(self)
         body
