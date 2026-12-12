@@ -1,6 +1,6 @@
 [package]
 name = "clearly-hm"
-version = "0.1.1"
+version = "0.2.0"
 entrypoint = "clearly-hm.typ"
 authors = ["Tobias Wölfel <@towoe>"]
 license = "MIT"

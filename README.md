@@ -13,7 +13,7 @@ this checkout instead, before a release, link it as a local package; this needs
 [just](https://just.systems) and [jq](https://jqlang.org).
 
 ```sh
-just install   # link this checkout as @local/clearly-hm:0.1.1
+just install   # link this checkout as @local/clearly-hm:0.2.0
 ```
 
 ## Usage
@@ -27,7 +27,7 @@ typst init @preview/clearly-hm
 Or add the theme to a document:
 
 ```typst
-#import "@preview/clearly-hm:0.1.1": *
+#import "@preview/clearly-hm:0.2.0": *
 
 #show: clearly-hm-theme.with(
   config-info(
