@@ -30,3 +30,9 @@
 
 + Numbered
 + Lists
+
+== No footer
+
+#slide(config: config-store(footer: false))[
+  - The footer can be switched off for a single slide.
+]

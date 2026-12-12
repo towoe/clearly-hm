@@ -14,12 +14,17 @@
 /// - font (str, array): Font family; the first one installed is used.
 ///   Typst warns about each one that is missing.
 /// - size (length): Base text size.
+/// - footer (bool): Whether content slides show the footer. A single slide can
+///   change it with `config: config-store(footer: false)`.
+/// - footer-total (bool): Whether the footer shows the number of slides.
 /// - args (arguments): Further touying configuration, e.g. `config-info(..)`,
 ///   `config-colors(primary: colors.blue)` or `config-common(..)`.
 #let clearly-hm-theme(
   aspect-ratio: "16-9",
   font: ("Helvetica Neue", "Nimbus Sans"),
   size: 16pt,
+  footer: true,
+  footer-total: true,
   ..args,
   body,
 ) = {
@@ -67,6 +72,10 @@
       neutral-light: colors.light-gray,
       neutral-dark: colors.dark-gray,
       neutral-darkest: black,
+    ),
+    config-store(
+      footer: footer,
+      footer-total: footer-total,
     ),
     ..args,
   )
