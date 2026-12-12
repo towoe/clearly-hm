@@ -106,9 +106,11 @@ Store options can change for the rest of the presentation:
 
 ## Colors
 
-`colors` holds the HM palette: `red`, `blue`, `green`, `yellow`, `dark-gray`,
-`light-gray` and `accent1` to `accent4`. Red is the primary color; pick another
-with `config-colors(primary: colors.blue)`.
+`colors` holds the HM palette of the design guidelines: `red` and the grays
+`light-gray`, `mid-gray` and `dark-gray`, then the secondary colors `yellow`,
+`green`, `dark-green`, `turquoise`, `light-blue`, `blue`, `dark-blue` and
+`violet`. Red is the primary color; pick another with
+`config-colors(primary: colors.blue)`.
 `neutral-darkest` is the text color and `neutral-lightest` the background; a
 single slide takes its own with `#slide(config: config-colors(..))[..]`.
 Panels and focus slides choose black or white text by contrast; set it with
@@ -143,3 +145,5 @@ use a darker or, on dark slides, lighter shade of it, following WCAG contrast.
 | `show-footer`, `show-footer-num-pages`      | `footer`, `footer-total`                    |
 | `title-slide(uppercase-title: false)`       | `title-slide(uppercase: false)`             |
 | `content-overlay: bmftr-note(language: ..)` | `title-slide[#bmftr-note(lang: ..)]`        |
+| `colors.light-gray`                         | `colors.mid-gray`                           |
+| `colors.accent1` to `colors.accent4`        | the secondary colors, e.g. `colors.violet`  |

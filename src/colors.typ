@@ -1,17 +1,20 @@
 // HM brand colors, usable in documents and in `config-colors`.
 
-/// HM brand palette.
+/// HM brand palette, from the HM design guidelines (2026): the primary red and
+/// grays, then the secondary colors for fills and graphics.
 #let colors = (
-  red: rgb(252, 85, 85),
-  green: rgb(74, 211, 134),
-  yellow: rgb(255, 255, 0),
-  blue: rgb(62, 70, 217),
-  dark-gray: rgb(110, 110, 110),
-  light-gray: rgb(198, 198, 198),
-  accent1: rgb(87, 66, 63),
-  accent2: rgb(191, 165, 163),
-  accent3: rgb(110, 158, 0),
-  accent4: rgb(55, 106, 0),
+  red: rgb("#FC5555"),
+  light-gray: rgb("#E6E6E6"),
+  mid-gray: rgb("#C6C6C6"),
+  dark-gray: rgb("#6E6E6E"),
+  yellow: rgb("#FFFF00"),
+  green: rgb("#4AD386"),
+  dark-green: rgb("#006D6D"),
+  turquoise: rgb("#50DDDC"),
+  light-blue: rgb("#00B4E6"),
+  blue: rgb("#3E46D9"),
+  dark-blue: rgb("#2F109D"),
+  violet: rgb("#9170FF"),
 )
 
 /// Neutral colors for touying's `config-colors`, on a white or a black
@@ -22,13 +25,13 @@
   (
     neutral-lightest: black,
     neutral-light: colors.dark-gray,
-    neutral-dark: colors.light-gray,
+    neutral-dark: colors.mid-gray,
     neutral-darkest: white,
   )
 } else {
   (
     neutral-lightest: white,
-    neutral-light: colors.light-gray,
+    neutral-light: colors.mid-gray,
     neutral-dark: colors.dark-gray,
     neutral-darkest: black,
   )
