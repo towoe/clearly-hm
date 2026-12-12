@@ -40,29 +40,39 @@
   if align != auto {
     self.store.align = align
   }
-  let header(self) = {
-    set std.align(top)
-    show: pad.with(top: 3em)
-    set text(size: 28pt, weight: "bold", fill: self.colors.neutral-darkest)
-    if title == auto {
+  let self = utils.merge-dicts(
+    self,
+    config-page(fill: self.colors.neutral-lightest, footer: hm.footer),
+  )
+  // The title sits in the content, so a long one pushes the body down; the body
+  // takes the rest of the slide.
+  let setting-with-title(body) = {
+    let title = if title == auto {
       utils.display-current-heading(depth: self.slide-level)
     } else {
       title
     }
-  }
-  let self = utils.merge-dicts(
-    self,
-    config-page(
-      fill: self.colors.neutral-lightest,
-      header: header,
-      footer: hm.footer,
-    ),
-  )
-  let setting-with-align(body) = {
-    show: hm.content-style.with(self)
-    show: std.align.with(self.store.align)
-    show: setting
-    body
+    let body = {
+      show: hm.content-style.with(self)
+      show: std.align.with(self.store.align)
+      show: setting
+      body
+    }
+    if title == none {
+      return body
+    }
+    grid(
+      columns: 1fr,
+      rows: (auto, 1fr),
+      row-gutter: 1.25em,
+      text(
+        size: 28pt,
+        weight: "bold",
+        fill: self.colors.neutral-darkest,
+        title,
+      ),
+      body,
+    )
   }
   // Columns fill the slide height and align on their own, so `horizon` centers
   // each one. A function composer is used as given.
@@ -95,7 +105,7 @@
     self: self,
     config: config,
     repeat: repeat,
-    setting: setting-with-align,
+    setting: setting-with-title,
     composer: composer,
     ..bodies,
   )
@@ -220,7 +230,7 @@
   self = utils.merge-dicts(self, config)
   self = utils.merge-dicts(
     self,
-    config-page(fill: self.colors.neutral-lightest, margin: (top: 3em)),
+    config-page(fill: self.colors.neutral-lightest),
     config,
   )
   let style = self.store.section-style
