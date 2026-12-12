@@ -105,3 +105,26 @@
   }
   touying-slide(self: self, config: config, setting: setting, body)
 })
+
+/// Slide listing the sections of the presentation, without a footer.
+///
+/// - config (dictionary): Per-slide configuration.
+/// - title (auto, content): The slide title; `auto` is "Inhalt" in German
+///   documents and "Content" otherwise.
+#let outline-slide(config: (:), title: auto) = slide(
+  title: if title == auto {
+    context if text.lang == "de" [Inhalt] else [Content]
+  } else {
+    title
+  },
+  config: utils.merge-dicts(config-store(footer: false), config),
+  {
+    set text(size: 22pt)
+    // Sections sit a little above the middle, indented by a tenth.
+    grid(
+      columns: (1fr, 9fr),
+      rows: (5fr, 1fr),
+      [], align(horizon, context list(..hm.sections().map(it => it.body))),
+    )
+  },
+)
