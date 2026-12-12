@@ -12,6 +12,8 @@
   ),
 )
 
+#title-slide()
+
 = Faculty colors
 
 == Faculty colors
