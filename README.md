@@ -68,6 +68,7 @@ More in the [feature overview](examples/feature-overview.typ)
 | `outline-slide`     | List of the sections                                        |
 | `slide`             | Content slide, for slides without a heading or with options |
 | `new-section-slide` | Shown for each `=` heading; `<touying:skip>` leaves it out  |
+| `focus-slide`       | One statement on a full page in the primary color           |
 | `bmftr-note`        | BMFTR funding note, e.g. `#title-slide[#bmftr-note()]`      |
 
 Layouts are options of `slide`:

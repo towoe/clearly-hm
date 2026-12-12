@@ -197,6 +197,38 @@
   },
 )
 
+/// A single statement on a full page in the primary color, without title or
+/// footer. It does not count as a slide.
+///
+/// ```typst
+/// #focus-slide[Questions?]
+/// ```
+///
+/// - config (dictionary): Per-slide configuration.
+/// - align (alignment): Where the statement sits on the page.
+/// - fill (auto, color): The page color; `auto` is the primary color.
+/// - body (content): The statement.
+#let focus-slide(
+  config: (:),
+  align: center + horizon,
+  fill: auto,
+  body,
+) = touying-slide-wrapper(self => {
+  let fill = if fill == auto { self.colors.primary } else { fill }
+  self = utils.merge-dicts(
+    self,
+    config-common(freeze-slide-counter: true),
+    config-page(fill: fill, margin: 3em, header: none, footer: none),
+    config,
+  )
+  let setting(body) = {
+    show: std.align.with(align)
+    set text(size: 32pt, weight: "bold")
+    hm.on-fill(self, fill, body)
+  }
+  touying-slide(self: self, setting: setting, body)
+})
+
 /// Speaker-note panel: the slide title on a band of the primary color above the
 /// notes. Touying does the layout.
 #let notes(self: none, ..args) = touying-notes(
