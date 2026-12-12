@@ -2,6 +2,15 @@
 // configuration, so it follows `config-info`, `config-colors` and `config-store`.
 
 #import "@preview/touying:0.8.1": *
+#import "colors.typ": readable
+
+/// The primary color, adjusted to stand out on the background with at least
+/// `ratio` contrast: 3 for graphics, 4.5 for text.
+#let accent(self, ratio: 3) = readable(
+  self.colors.primary,
+  self.colors.neutral-lightest,
+  ratio: ratio,
+)
 
 // Joins two pieces of information with a dash, skipping the second if missing.
 #let _join(first, second) = if second in (none, []) {
@@ -43,7 +52,7 @@
 /// Thin bar showing how far the presentation has progressed.
 #let progress-line(self) = components.progress-bar(
   height: 2pt,
-  self.colors.primary,
+  accent(self),
   self.colors.neutral-light,
 )
 

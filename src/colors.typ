@@ -13,3 +13,40 @@
   accent3: rgb(110, 158, 0),
   accent4: rgb(55, 106, 0),
 )
+
+/// Relative luminance of a color after WCAG 2.1, from 0 for black to 1 for
+/// white.
+#let luminance(fill) = {
+  let linear(channel) = {
+    let c = channel / 100%
+    if c <= .04045 { c / 12.92 } else { calc.pow((c + .055) / 1.055, 2.4) }
+  }
+  let (r, g, b) = rgb(fill).components(alpha: false).map(linear)
+  .2126 * r + .7152 * g + .0722 * b
+}
+
+/// Contrast ratio of two colors after WCAG 2.1, from 1 to 21.
+#let contrast(a, b) = {
+  let (la, lb) = (luminance(a), luminance(b))
+  (calc.max(la, lb) + .05) / (calc.min(la, lb) + .05)
+}
+
+/// Black or white, whichever stands out more on `background`.
+#let text-on(background) = if (
+  contrast(black, background) >= contrast(white, background)
+) {
+  black
+} else {
+  white
+}
+
+/// `base`, mixed towards black or white until it reaches `ratio` contrast on
+/// `background`. WCAG asks for 4.5 for text and 3 for graphics.
+#let readable(base, background, ratio: 4.5) = {
+  let target = text-on(background)
+  for percent in range(0, 100, step: 5) {
+    let mixed = color.mix((base, 100% - percent * 1%), (target, percent * 1%))
+    if contrast(mixed, background) >= ratio { return mixed }
+  }
+  target
+}

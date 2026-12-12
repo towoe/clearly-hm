@@ -3,6 +3,7 @@
 #import "@preview/touying:0.8.1": *
 #import "colors.typ": colors
 #import "faculties.typ": faculty-color
+#import "components.typ" as hm
 #import "slides.typ": new-section-slide, notes, slide
 
 /// HM presentation theme.
@@ -64,10 +65,13 @@
           weight: "bold",
           fill: self.colors.neutral-dark,
         )
-        // Each nesting level darkens the marker a little more.
+        // Each nesting level moves the marker closer to the text color.
         set list(
           marker: (0%, 20%, 40%, 50%, 60%).map(amount => text(
-            fill: self.colors.primary.darken(amount),
+            fill: color.mix(
+              (hm.accent(self), 100% - amount),
+              (self.colors.neutral-darkest, amount),
+            ),
             sym.triangle.filled.r,
           )),
           indent: .25em,
@@ -75,7 +79,7 @@
         set enum(indent: 1em)
         body
       },
-      alert: utils.alert-with-primary-color,
+      alert: (self: none, it) => text(fill: hm.accent(self, ratio: 4.5), it),
     ),
     config-colors(
       primary: if faculty == none {

@@ -2,6 +2,7 @@
 // reads the current configuration from `self` and accepts a per-slide `config`.
 
 #import "@preview/touying:0.8.1": *
+#import "colors.typ": text-on
 #import "components.typ" as hm
 
 /// Content slide with the slide title at the top.
@@ -160,14 +161,14 @@
   },
 )
 
-/// Speaker-note panel: the slide title on a red band above the notes. Touying
-/// does the layout.
+/// Speaker-note panel: the slide title on a band of the primary color above the
+/// notes. Touying does the layout.
 #let notes(self: none, ..args) = touying-notes(
   self: self,
   header: self => pad(x: 2em, y: 1em, text(
     size: 22pt,
     weight: "bold",
-    fill: self.colors.neutral-lightest,
+    fill: text-on(self.colors.primary),
     utils.display-current-heading(depth: self.slide-level),
   )),
   header-fill: self.colors.primary,
