@@ -1,4 +1,4 @@
-# Render the preview images of the README from the examples.
+# Render the preview images of the README and the package thumbnail.
 
 # Pages of `feature-overview.typ` shown in `features.png`.
 pages := "1,2,3,4,7,11"
@@ -38,3 +38,11 @@ variants:
     magick montage "$tmp"/*_1.png "$tmp"/*_2.png -tile 3x2 -geometry +3+3 -background black "$tmp/tmp.png"
     magick "$tmp/tmp.png" -resize 1080x "{{ source_directory() }}/variants.png"
     oxipng -o 4 --strip safe --alpha "{{ source_directory() }}/variants.png"
+
+# Render the template's title slide into the package's `thumbnail.png`.
+[group("docs")]
+thumbnail:
+    {{ just_executable() }} --justfile {{ justfile() }} typst compile \
+      --format png --pages 1 --ppi 250 \
+      "{{ source_directory() }}/../template/slides.typ" "{{ source_directory() }}/../thumbnail.png"
+    oxipng -o 4 --strip safe --alpha "{{ source_directory() }}/../thumbnail.png"
