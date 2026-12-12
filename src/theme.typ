@@ -42,6 +42,21 @@
     config-methods(
       init: (self: none, body) => {
         set text(fill: self.colors.neutral-darkest)
+        // Headings within a slide; slide titles are set in the header.
+        show heading: set text(
+          size: 22pt,
+          weight: "bold",
+          fill: self.colors.neutral-dark,
+        )
+        // Each nesting level darkens the marker a little more.
+        set list(
+          marker: (0%, 20%, 40%, 50%, 60%).map(amount => text(
+            fill: self.colors.primary.darken(amount),
+            sym.triangle.filled.r,
+          )),
+          indent: .25em,
+        )
+        set enum(indent: 1em)
         body
       },
       alert: utils.alert-with-primary-color,

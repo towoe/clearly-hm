@@ -19,3 +19,14 @@
 - Typst is great
 - Touying for creating presentations
 - HM theme, because logos and colors are nice
+
+== Status
+
+- Early stages
+  - Title page and footer with HM logos
+    - Section slides
+
+=== Lists
+
++ Numbered
++ Lists
