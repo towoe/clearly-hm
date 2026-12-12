@@ -40,3 +40,16 @@
 #slide(config: config-store(footer: false))[
   - The footer can be switched off for a single slide.
 ]
+
+// Later sections list all sections instead.
+#show: touying-set-config.with(config-store(section-style: "outline"))
+
+= Layouts
+
+== Columns
+
+#slide[
+  - Left
+][
+  - Right
+]
