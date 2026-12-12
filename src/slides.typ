@@ -94,6 +94,38 @@
   )
 })
 
+// One line of a cover slide; `none` leaves it out.
+#let _line(size: 16pt, ..style, it) = if it != none {
+  block(spacing: .4em, text(size: size, ..style, it))
+}
+
+// A slide in the layout of the title slide, which does not count as a slide: the
+// HM logo at the top right, and `lines(self)` below the middle, indented by a
+// quarter. `info` overrides `config-info`; `extra` content is added on top.
+#let _cover-slide(
+  config: (:),
+  info: (:),
+  lines,
+  ..extra,
+) = touying-slide-wrapper(
+  self => {
+    self = utils.merge-dicts(
+      self,
+      config-common(freeze-slide-counter: true),
+      // No slide title, so the logo can sit as high as the side margin.
+      config-page(fill: self.colors.neutral-lightest, margin: (top: 3em)),
+      config,
+    )
+    self.info += info
+    let body = {
+      place(top + right, image("/img/HM_Logo_Text_red.pdf", height: 2.5cm))
+      place(left + horizon, dx: 25%, dy: 10%, block(width: 75%, lines(self)))
+      extra.pos().join()
+    }
+    touying-slide(self: self, body)
+  },
+)
+
 /// Title slide with the HM logo, filled from `config-info`. It does not count as
 /// a slide.
 ///
@@ -105,39 +137,24 @@
 /// - uppercase (bool): Whether to set the title in capitals.
 /// - args (arguments): Named values override `config-info` for this slide;
 ///   positional content is added on top, e.g. a placed logo.
-#let title-slide(config: (:), uppercase: true, ..args) = touying-slide-wrapper(
+#let title-slide(config: (:), uppercase: true, ..args) = _cover-slide(
+  config: config,
+  info: args.named(),
   self => {
-    self = utils.merge-dicts(
-      self,
-      config-common(freeze-slide-counter: true),
-      // No slide title, so the logo can sit as high as the side margin.
-      config-page(fill: self.colors.neutral-lightest, margin: (top: 3em)),
-      config,
-    )
-    self.info += args.named()
     let info = self.info
-    let line(size: 16pt, ..style, it) = if it != none {
-      block(spacing: .4em, text(size: size, ..style, it))
-    }
-    let body = {
-      place(top + right, image("/img/HM_Logo_Text_red.pdf", height: 2.5cm))
-      place(left + horizon, dx: 25%, dy: 10%, block(width: 75%, {
-        line(size: 22pt, weight: "bold", if uppercase {
-          upper(info.title)
-        } else {
-          info.title
-        })
-        v(.6em)
-        line(size: 18pt, style: "italic", info.subtitle)
-        v(1em)
-        line(info.author)
-        line(info.institution)
-        line(size: 14pt, utils.display-info-date(self))
-      }))
-      args.pos().join()
-    }
-    touying-slide(self: self, body)
+    _line(size: 22pt, weight: "bold", if uppercase {
+      upper(info.title)
+    } else {
+      info.title
+    })
+    v(.6em)
+    _line(size: 18pt, style: "italic", info.subtitle)
+    v(1em)
+    _line(info.author)
+    _line(info.institution)
+    _line(size: 14pt, utils.display-info-date(self))
   },
+  ..args.pos(),
 )
 
 /// Section slide, shown for each first-level heading. Its look follows the
